@@ -375,34 +375,43 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     if(/^America\/Argentina\//.test(tz)||tz==='America/Buenos_Aires')return 'AR';
     if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise)$/.test(tz)||/^America\/Indiana\//.test(tz))return 'US';
     }catch(e){}return '';}
-  var CONTACTO={pais:paisInicial(),wa:''};
+  var CONTACTO={pais:paisInicial(),wa:'',elegido:false};   // elegido = lo confirmo la persona en un formulario
   function paisDe(c){for(var i=0;i<PAISES.length;i++)if(PAISES[i][0]===c)return PAISES[i];return null;}
-  function camposContacto(){
+  // 2-dic: el PAIS va en el formulario del email; el WHATSAPP, en una pantalla al final del presetting.
+  function camposPais(){
     var ops='<option value="">Elige tu país</option>';
     for(var i=0;i<PAISES.length;i++)ops+='<option value="'+PAISES[i][0]+'"'+(CONTACTO.pais===PAISES[i][0]?' selected':'')+'>'+PAISES[i][1]+'</option>';
+    return '<div class="field"><label for="f_pais">País</label><select id="f_pais" autocomplete="country">'+ops+'</select></div>';
+  }
+  function camposWhatsapp(){
     var p=paisDe(CONTACTO.pais);
-    return '<div class="field"><label for="f_pais">País</label><select id="f_pais" autocomplete="country">'+ops+'</select></div>'+
-      '<div class="field"><label for="f_wa">WhatsApp</label><div class="tel"><span class="pref" id="f_pref">'+(p&&p[2]?'+'+p[2]:'+')+'</span>'+
+    return '<div class="field"><label for="f_wa">WhatsApp</label><div class="tel"><span class="pref" id="f_pref">'+(p&&p[2]?'+'+p[2]:'+')+'</span>'+
       '<input id="f_wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Tu número" value="'+esc(CONTACTO.wa)+'"></div>'+
-      '<p class="nota">Solo para hablar contigo de tu resultado.</p></div>';
+      '<p class="nota">Solo para hablar contigo de tu caso.</p></div>';
   }
   function conectarContacto(){
     var sel=document.getElementById('f_pais'),pref=document.getElementById('f_pref'),wa=document.getElementById('f_wa');
-    if(!sel)return;
-    sel.onchange=function(){CONTACTO.pais=sel.value;var p=paisDe(sel.value);pref.textContent=p&&p[2]?'+'+p[2]:'+';};
-    wa.oninput=function(){CONTACTO.wa=wa.value;};
+    if(sel)sel.onchange=function(){CONTACTO.pais=sel.value;var p=paisDe(sel.value);if(pref)pref.textContent=p&&p[2]?'+'+p[2]:'+';};
+    if(wa)wa.oninput=function(){CONTACTO.wa=wa.value;};
   }
-  // Devuelve {pais, pais_codigo, whatsapp} o un texto de error. WhatsApp en formato internacional (+52...).
+  // {pais, pais_codigo} o texto de error
+  function leerPais(){
+    var sel=document.getElementById('f_pais'); if(sel)CONTACTO.pais=sel.value;
+    var p=paisDe(CONTACTO.pais); if(!p)return 'Elige tu país.';
+    CONTACTO.elegido=true;
+    return {pais:p[0]==='XX'?'':p[1],pais_codigo:p[0]==='XX'?'':p[0]};
+  }
+  // {pais, pais_codigo, whatsapp} o texto de error. WhatsApp en formato internacional (+52...).
   function leerContacto(){
-    var sel=document.getElementById('f_pais'),wa=document.getElementById('f_wa');
-    CONTACTO.pais=sel.value;CONTACTO.wa=wa.value;
-    var p=paisDe(sel.value);
-    if(!p)return 'Elige tu país.';
-    var t=String(wa.value||'').trim(),dig=t.replace(/[^\d]/g,'');
+    var k=leerPais(); if(typeof k==='string')return k;
+    var wa=document.getElementById('f_wa'); CONTACTO.wa=wa?wa.value:'';
+    var p=paisDe(CONTACTO.pais);
+    var t=String(CONTACTO.wa||'').trim(),dig=t.replace(/[^\d]/g,'');
+    if(!dig)return 'Escribe tu número de WhatsApp.';
     if(/^(\+|00)/.test(t)){dig=t.replace(/^00/,'').replace(/[^\d]/g,'');}
     else{ if(!p[2])return 'Escribe tu WhatsApp con el prefijo de tu país (por ejemplo +52…).'; dig=p[2]+dig; }
     if(dig.length<8||dig.length>15)return 'Revisa tu número de WhatsApp.';
-    return {pais:p[0]==='XX'?'':p[1],pais_codigo:p[0]==='XX'?'':p[0],whatsapp:'+'+dig};
+    k.whatsapp='+'+dig; return k;
   }
   function money(n){var t=(n||0).toLocaleString('es-ES');return usd()?'US$ '+t:t+' €';}
   function invOpts(){return usd()?["US$ 0 a 2.000","US$ 2.000 a 5.000","US$ 5.000 a 10.000","Más de US$ 10.000"]
@@ -496,13 +505,13 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   // el test publico (el enlace personalizado tiene su propia bienvenida = "P"). No se guarda nada
   // en el dispositivo: se decide al cargar. Se puede forzar con ?portada=A o ?portada=B para revisar.
   var PORTADA=MODO_PRE?'P':(function(){var f=(new URLSearchParams(location.search).get('portada')||'').toUpperCase();
-    return (f==='A'||f==='B')?f:(Math.random()<0.5?'A':'B');})();
+    return (f==='A'||f==='B')?f:'B';})();   // A/B cerrado el 2-dic: gana B (corta). ?portada=A sigue para revisar
   try{if(window.clarity)window.clarity('set','portada',PORTADA);}catch(e){}
   // Test A/B del boton final (24-nov): "presetting" = "Si, quiero saber mas" + 7 preguntas (el de
   // ahora); "lista" = el recuadro de lista de espera de un clic del test anterior, copiado tal cual.
   // 50/50 en el test publico; el enlace personalizado = "P". Forzable con ?boton=presetting|lista.
   var BOTON=MODO_PRE?'P':(function(){var f=(new URLSearchParams(location.search).get('boton')||'').toLowerCase();
-    return (f==='presetting'||f==='lista')?f:(Math.random()<0.5?'presetting':'lista');})();
+    return (f==='presetting'||f==='lista')?f:'presetting';})();   // A/B cerrado el 2-dic: gana presetting (25% vs 9%)
   try{if(window.clarity)window.clarity('set','boton',BOTON);}catch(e){}
   var LM_NOMBRE={'test-lider':'el Test del L\u00edder','lider-pro':'el checklist L\u00edder PRO',
     'diagnostico':'el Diagn\u00f3stico de problemas','calculadora':'la Calculadora del l\u00edder'};
@@ -757,7 +766,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   }
 
   function renderS(){
-    if(spage>=SPAGES.length){enviarSetting();return MODO_PRE?report(RES):gracias();}
+    if(spage>=SPAGES.length){enviarSetting();return pedirWhatsapp();}
     phase='setQ';paso('presetting-pregunta-'+(spage+1),16+spage);
     var from=SPAGES[spage][0],to=SPAGES[spage][1],uno=(to-from===1);
     var h='<div class="screen">'+bar(done())+'<div class="meta"><span>'+(uno?'Pregunta '+(spage+1)+' / '+SPAGES.length:'Dónde estás y dónde quieres llegar')+'</span><span>'+(uno?'Tu caso':(spage+1)+' / '+SPAGES.length)+'</span></div>';
@@ -828,21 +837,31 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   }
   // Camino de quien ya conocemos: nos saltamos pedirle nombre, email y reto.
   function preSalto(){
-    phase='contacto';
-    montar('<div class="screen">'+bar(100)+'<div class="meta"><span>Un último dato</span><span>Tu caso</span></div>'+
-      '<h2>¿Dónde te escribimos?</h2>'+
-      '<p class="lead" style="margin:0 0 22px">Para comentarte tu resultado y lo que necesitas para el siguiente nivel.</p>'+
-      '<div class="form" style="margin:0 auto">'+camposContacto()+
+    construirLead(PRE.n||'',PRE.c||'',PRE.e||'',PRE.r||'');
+    setIntro();
+  }
+  // Ultima pantalla del presetting. Las respuestas YA estan guardadas (enviarSetting): si alguien se va
+  // aqui, solo falta el numero. El WhatsApp sale en un envio aparte (source test-v2-whatsapp).
+  function pedirWhatsapp(){
+    phase='whatsapp';paso('whatsapp-pide',30.2);
+    var sinPais=!CONTACTO.elegido;   // enlace personalizado: aun no lo ha elegido (solo lo adivinamos)
+    montar('<div class="screen">'+bar(100)+'<div class="meta"><span>Último paso</span><span>Tu caso</span></div>'+
+      '<h2>¿A qué WhatsApp te escribimos?</h2>'+
+      '<p class="lead" style="margin:0 0 22px">Para comentarte tu caso y lo que necesitas para llegar al siguiente nivel.</p>'+
+      '<div class="form" style="margin:0 auto">'+(sinPais?camposPais():'')+camposWhatsapp()+
         '<div class="err" id="f_err"></div>'+
-        '<button class="btn" id="c_ok" style="margin-top:4px">Seguir</button>'+
-        '<div class="nav center"><button class="back" id="c_atras">&#8592; Anterior</button></div>'+
+        '<button class="btn" id="wa_ok" style="margin-top:4px">Enviar</button>'+
       '</div></div>');
     conectarContacto();
-    document.getElementById('c_atras').onclick=function(){phase='calcCtx';calcCtx();};
-    document.getElementById('c_ok').onclick=function(){
+    var w=document.getElementById('f_wa'); try{w.focus({preventScroll:true});}catch(e){}
+    document.getElementById('wa_ok').onclick=function(){
+      if(rebote())return;
       var k=leerContacto(); if(typeof k==='string'){return fallo(document.getElementById('f_err'),k);}
-      construirLead(PRE.n||'',PRE.c||'',PRE.e||'',PRE.r||'',k);
-      setIntro();
+      lead.pais=k.pais;lead.pais_codigo=k.pais_codigo;lead.whatsapp=k.whatsapp;
+      if(LEAD_ENDPOINT){try{fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({source:'test-v2-whatsapp',email:lead.email,nombre:lead.nombre,pais:k.pais,pais_codigo:k.pais_codigo,whatsapp:k.whatsapp})});}catch(e){}}
+      paso('whatsapp-ok',30.5);
+      return MODO_PRE?report(RES):gracias();
     };
   }
   function enviarSetting(){
@@ -857,10 +876,9 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
       '<p class="lead" style="margin:0 auto 28px">Dentro encontrarás tus resultados y propuestas de mejora para cada ámbito: cuál es el rendimiento económico de tu equipo según tu forma de liderazgo, y acciones que puedes implementar desde mañana para mejorar.</p></div>'+
       '<div class="form" style="margin:0 auto">'+
         '<div class="field"><label>Nombre</label><input id="f_name" type="text" autocomplete="given-name" placeholder="Tu nombre" value="'+esc(PRE.n||'')+'"></div>'+
-        '<div class="field"><label>Ciudad</label><input id="f_city" type="text" placeholder="Dónde vives o trabajas" value="'+esc(PRE.c||'')+'"></div>'+
         '<div class="field"><label>¿Cuál es tu mayor reto ahora mismo?</label><textarea id="f_reto" class="sarea" rows="3" placeholder="Defínelo con tus palabras. Me ayuda saber a qué te enfrentas para poder aportar más valor."></textarea></div>'+
         '<div class="field"><label>Email</label><input id="f_email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="tu@email.com" value="'+esc(PRE.e||'')+'"></div>'+
-        camposContacto()+
+        camposPais()+
         '<div class="err" id="f_err"></div>'+
         '<button class="btn" id="reveal" style="margin-top:4px">Ver mis resultados</button>'+
         '<div class="nav center"><button class="back" id="backc">&#8592; Volver</button></div>'+
@@ -869,13 +887,12 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     document.getElementById('backc').onclick=function(){phase='calcCtx';calcCtx();};
     document.getElementById('reveal').onclick=function(){
       var n=document.getElementById('f_name').value.trim(),e=document.getElementById('f_email').value.trim(),
-          c=document.getElementById('f_city').value.trim(),rt=document.getElementById('f_reto').value.trim();
+          c=PRE.c||'',rt=document.getElementById('f_reto').value.trim();
       var err=document.getElementById('f_err');
       if(!n){return fallo(err,'Dime tu nombre.');}
-      if(!c){return fallo(err,'Dime en qué ciudad trabajas.');}
       if(rt.length<3){return fallo(err,'Cuéntame tu mayor reto, aunque sea en una frase.');}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){return fallo(err,'Revisa el email.');}
-      var k=leerContacto(); if(typeof k==='string'){return fallo(err,k);}
+      var k=leerPais(); if(typeof k==='string'){return fallo(err,k);}
       report(construirLead(n,c,e,rt,k));
     };
   }
