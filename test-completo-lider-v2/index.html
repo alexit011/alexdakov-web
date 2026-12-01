@@ -193,6 +193,17 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   .opt.sel::before{background:linear-gradient(180deg,var(--gold-soft),var(--gold));
     border-color:var(--gold-soft);box-shadow:0 0 16px rgba(201,169,97,.38)}
   .form .field input{border-radius:11px}
+  /* 1-dic: pais + WhatsApp */
+  .field select{width:100%;background:var(--bg2);border:1px solid var(--line-soft);border-radius:11px;color:var(--cream);
+    font-family:var(--sans);font-size:16px;font-weight:300;padding:14px 16px;outline:none;-webkit-appearance:none;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+  .field select:focus{border-color:var(--gold)}
+  .tel{display:flex;gap:8px;align-items:stretch}
+  .tel .pref{display:flex;align-items:center;padding:0 14px;border:1px solid var(--line-soft);border-radius:11px;background:var(--bg2);
+    color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tel input{flex:1;min-width:0}
+  .field .nota{font-size:12.5px;color:var(--muted);margin:6px 0 0;opacity:.85}
   /* ===== resultado ===== */
   .madbox{max-width:520px;margin:0 auto 10px}
   .mtable{border-top:1px solid var(--line-soft);margin:0 0 28px}
@@ -348,6 +359,51 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta)/.test(tz)?'EUR':'USD';}catch(e){return 'EUR';}}
   function usd(){return ctx.moneda==='USD';}
   function simb(){return usd()?'US$':'€';}
+  // Paises del formulario (1-dic): [codigo ISO, nombre, prefijo telefonico]. Preseleccion por zona horaria.
+  var PAISES=[['ES','España','34'],['MX','México','52'],['AR','Argentina','54'],['CO','Colombia','57'],['CL','Chile','56'],
+    ['PE','Perú','51'],['VE','Venezuela','58'],['EC','Ecuador','593'],['GT','Guatemala','502'],['CU','Cuba','53'],['BO','Bolivia','591'],
+    ['DO','República Dominicana','1'],['HN','Honduras','504'],['PY','Paraguay','595'],['SV','El Salvador','503'],['NI','Nicaragua','505'],
+    ['CR','Costa Rica','506'],['PA','Panamá','507'],['UY','Uruguay','598'],['PR','Puerto Rico','1'],['US','Estados Unidos','1'],
+    ['PT','Portugal','351'],['XX','Otro país','']];
+  function paisInicial(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    var M={'Europe/Madrid':'ES','Atlantic/Canary':'ES','Africa/Ceuta':'ES','Europe/Lisbon':'PT','America/Bogota':'CO','America/Santiago':'CL',
+      'America/Lima':'PE','America/Caracas':'VE','America/Guayaquil':'EC','America/Guatemala':'GT','America/Havana':'CU','America/La_Paz':'BO',
+      'America/Santo_Domingo':'DO','America/Tegucigalpa':'HN','America/Asuncion':'PY','America/El_Salvador':'SV','America/Managua':'NI',
+      'America/Costa_Rica':'CR','America/Panama':'PA','America/Montevideo':'UY','America/Puerto_Rico':'PR'};
+    if(M[tz])return M[tz];
+    if(/^America\/(Mexico_City|Monterrey|Tijuana|Cancun|Merida|Chihuahua|Hermosillo|Mazatlan|Matamoros|Bahia_Banderas|Ojinaga|Ciudad_Juarez)$/.test(tz))return 'MX';
+    if(/^America\/Argentina\//.test(tz)||tz==='America/Buenos_Aires')return 'AR';
+    if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise)$/.test(tz)||/^America\/Indiana\//.test(tz))return 'US';
+    }catch(e){}return '';}
+  var CONTACTO={pais:paisInicial(),wa:''};
+  function paisDe(c){for(var i=0;i<PAISES.length;i++)if(PAISES[i][0]===c)return PAISES[i];return null;}
+  function camposContacto(){
+    var ops='<option value="">Elige tu país</option>';
+    for(var i=0;i<PAISES.length;i++)ops+='<option value="'+PAISES[i][0]+'"'+(CONTACTO.pais===PAISES[i][0]?' selected':'')+'>'+PAISES[i][1]+'</option>';
+    var p=paisDe(CONTACTO.pais);
+    return '<div class="field"><label for="f_pais">País</label><select id="f_pais" autocomplete="country">'+ops+'</select></div>'+
+      '<div class="field"><label for="f_wa">WhatsApp</label><div class="tel"><span class="pref" id="f_pref">'+(p&&p[2]?'+'+p[2]:'+')+'</span>'+
+      '<input id="f_wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Tu número" value="'+esc(CONTACTO.wa)+'"></div>'+
+      '<p class="nota">Solo para hablar contigo de tu resultado.</p></div>';
+  }
+  function conectarContacto(){
+    var sel=document.getElementById('f_pais'),pref=document.getElementById('f_pref'),wa=document.getElementById('f_wa');
+    if(!sel)return;
+    sel.onchange=function(){CONTACTO.pais=sel.value;var p=paisDe(sel.value);pref.textContent=p&&p[2]?'+'+p[2]:'+';};
+    wa.oninput=function(){CONTACTO.wa=wa.value;};
+  }
+  // Devuelve {pais, pais_codigo, whatsapp} o un texto de error. WhatsApp en formato internacional (+52...).
+  function leerContacto(){
+    var sel=document.getElementById('f_pais'),wa=document.getElementById('f_wa');
+    CONTACTO.pais=sel.value;CONTACTO.wa=wa.value;
+    var p=paisDe(sel.value);
+    if(!p)return 'Elige tu país.';
+    var t=String(wa.value||'').trim(),dig=t.replace(/[^\d]/g,'');
+    if(/^(\+|00)/.test(t)){dig=t.replace(/^00/,'').replace(/[^\d]/g,'');}
+    else{ if(!p[2])return 'Escribe tu WhatsApp con el prefijo de tu país (por ejemplo +52…).'; dig=p[2]+dig; }
+    if(dig.length<8||dig.length>15)return 'Revisa tu número de WhatsApp.';
+    return {pais:p[0]==='XX'?'':p[1],pais_codigo:p[0]==='XX'?'':p[0],whatsapp:'+'+dig};
+  }
   function money(n){var t=(n||0).toLocaleString('es-ES');return usd()?'US$ '+t:t+' €';}
   function invOpts(){return usd()?["US$ 0 a 2.000","US$ 2.000 a 5.000","US$ 5.000 a 10.000","Más de US$ 10.000"]
     :["0 a 2.000 €","2.000 € a 5.000 €","5.000 € a 10.000 €","Más de 10.000 €"];}
@@ -758,9 +814,10 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   }
 
   // Calcula, arma el lead y manda el primer envio. Lo usan los dos caminos.
-  function construirLead(n,c,e,rt){
-    var r=score();
+  function construirLead(n,c,e,rt,k){
+    var r=score(); k=k||{};
     lead={source:'test-completo-lider-v2',nombre:n,ciudad:c,email:e,mayor_reto:rt,
+      pais:k.pais||'',pais_codigo:k.pais_codigo||'',whatsapp:k.whatsapp||'',
       personas:ctx.personas,factura:ctx.factura,facturacion:ctx.facturacion,sueldo_medio:ctx.sueldo,moneda:ctx.moneda,
       page:location.pathname,utm_source:(new URLSearchParams(location.search).get('utm_source')||''),
       respuestas:answers.slice(),trampas:tans.slice(),
@@ -771,8 +828,22 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   }
   // Camino de quien ya conocemos: nos saltamos pedirle nombre, email y reto.
   function preSalto(){
-    construirLead(PRE.n||'',PRE.c||'',PRE.e||'',PRE.r||'');
-    setIntro();
+    phase='contacto';
+    montar('<div class="screen">'+bar(100)+'<div class="meta"><span>Un último dato</span><span>Tu caso</span></div>'+
+      '<h2>¿Dónde te escribimos?</h2>'+
+      '<p class="lead" style="margin:0 0 22px">Para comentarte tu resultado y lo que necesitas para el siguiente nivel.</p>'+
+      '<div class="form" style="margin:0 auto">'+camposContacto()+
+        '<div class="err" id="f_err"></div>'+
+        '<button class="btn" id="c_ok" style="margin-top:4px">Seguir</button>'+
+        '<div class="nav center"><button class="back" id="c_atras">&#8592; Anterior</button></div>'+
+      '</div></div>');
+    conectarContacto();
+    document.getElementById('c_atras').onclick=function(){phase='calcCtx';calcCtx();};
+    document.getElementById('c_ok').onclick=function(){
+      var k=leerContacto(); if(typeof k==='string'){return fallo(document.getElementById('f_err'),k);}
+      construirLead(PRE.n||'',PRE.c||'',PRE.e||'',PRE.r||'',k);
+      setIntro();
+    };
   }
   function enviarSetting(){
     var s={};for(var i=0;i<SET.length;i++)s[SET[i].k]=sans[i];
@@ -789,11 +860,12 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
         '<div class="field"><label>Ciudad</label><input id="f_city" type="text" placeholder="Dónde vives o trabajas" value="'+esc(PRE.c||'')+'"></div>'+
         '<div class="field"><label>¿Cuál es tu mayor reto ahora mismo?</label><textarea id="f_reto" class="sarea" rows="3" placeholder="Defínelo con tus palabras. Me ayuda saber a qué te enfrentas para poder aportar más valor."></textarea></div>'+
         '<div class="field"><label>Email</label><input id="f_email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="tu@email.com" value="'+esc(PRE.e||'')+'"></div>'+
+        camposContacto()+
         '<div class="err" id="f_err"></div>'+
         '<button class="btn" id="reveal" style="margin-top:4px">Ver mis resultados</button>'+
         '<div class="nav center"><button class="back" id="backc">&#8592; Volver</button></div>'+
       '</div></div>';
-    tPantalla=Date.now();window.scrollTo(0,0);
+    tPantalla=Date.now();window.scrollTo(0,0);conectarContacto();
     document.getElementById('backc').onclick=function(){phase='calcCtx';calcCtx();};
     document.getElementById('reveal').onclick=function(){
       var n=document.getElementById('f_name').value.trim(),e=document.getElementById('f_email').value.trim(),
@@ -803,7 +875,8 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
       if(!c){return fallo(err,'Dime en qué ciudad trabajas.');}
       if(rt.length<3){return fallo(err,'Cuéntame tu mayor reto, aunque sea en una frase.');}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){return fallo(err,'Revisa el email.');}
-      report(construirLead(n,c,e,rt));
+      var k=leerContacto(); if(typeof k==='string'){return fallo(err,k);}
+      report(construirLead(n,c,e,rt,k));
     };
   }
 
