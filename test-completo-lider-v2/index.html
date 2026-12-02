@@ -764,9 +764,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
         'Ya sé cómo diriges hoy. Para que el informe te sirva de verdad —y para saber si puedo ayudarte— necesito entender dónde quieres llegar y qué te lo está impidiendo. Son siete preguntas y van con tus palabras.',
         'Seguir',function(){phase='setQ';spage=0;renderS();},function(){phase='calcCtx';calcCtx();},'kicker');
     }else{
-      slide('Crecer está solo al alcance de quien de verdad se compromete.','¿Quién eres, y dónde quieres llegar?',
-        'Para poder trabajar contigo necesitamos analizar tu caso: entender el valor que podemos aportarte y cómo podemos hacer que vayas al siguiente nivel.',
-        'Seguir',function(){phase='setQ';spage=0;renderS();},function(){report(RES);},'kicker');
+      phase='setQ';spage=0;renderS();   // 2-dic: sin pantalla de entrada; el texto va encima de la primera pregunta
     }
   }
 
@@ -775,6 +773,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     phase='setQ';paso('presetting-pregunta-'+(spage+1),16+spage);
     var from=SPAGES[spage][0],to=SPAGES[spage][1],uno=(to-from===1);
     var h='<div class="screen">'+bar(done())+'<div class="meta"><span>'+(uno?'Pregunta '+(spage+1)+' / '+SPAGES.length:'Dónde estás y dónde quieres llegar')+'</span><span>'+(uno?'Tu caso':(spage+1)+' / '+SPAGES.length)+'</span></div>';
+    if(spage===0&&!MODO_PRE)h+='<p class="lead" style="margin:0 0 18px">Para poder trabajar contigo necesitamos analizar tu caso: entender el valor que podemos aportarte y cómo podemos hacer que vayas al siguiente nivel.</p>';
     for(var i=from;i<to;i++){
       h+=uno
         ? '<div class="sitem"><h2 class="qtitle" style="margin:0 0 22px"><label for="s'+i+'">'+SET[i].q+'</label></h2>'
@@ -809,7 +808,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
       };
     })(boxes[x]);
     function grab(){for(var i=from;i<to;i++){var el=document.getElementById('s'+i);if(el)sans[i]=el.value.trim();}}
-    document.getElementById('s_back').onclick=function(){grab();if(spage===0){setIntro();}else{spage--;renderS();}};
+    document.getElementById('s_back').onclick=function(){grab();if(spage===0){if(MODO_PRE)setIntro();else report(RES);}else{spage--;renderS();}};
     document.getElementById('s_next').onclick=function(){
       grab();
       for(var i=from;i<to;i++){
@@ -851,8 +850,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     phase='whatsapp';paso('whatsapp-pide',30.2);
     var sinPais=!CONTACTO.elegido;   // enlace personalizado: aun no lo ha elegido (solo lo adivinamos)
     montar('<div class="screen">'+bar(100)+'<div class="meta"><span>Último paso</span><span>Tu caso</span></div>'+
-      '<h2>¿A qué WhatsApp te escribimos?</h2>'+
-      '<p class="lead" style="margin:0 0 22px">Para comentarte tu caso y lo que necesitas para llegar al siguiente nivel.</p>'+
+      '<h2 style="margin-bottom:22px">¿A qué WhatsApp te escribimos?</h2>'+
       '<div class="form" style="margin:0 auto">'+(sinPais?camposPais():'')+camposWhatsapp()+
         '<div class="err" id="f_err"></div>'+
         '<button class="btn" id="wa_ok" style="margin-top:4px">Enviar</button>'+
@@ -940,8 +938,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
         '<div class="fhead"><span class="mb">'+MODS[mm].b+'</span><span class="fnivel">Nivel '+lv+'</span></div>'+
         '<p class="ftitle">'+MODS[mm].n+'</p>'+
         '<div class="fdots">'+dots(lv)+'<span class="fde">'+lv+' de 5</span></div>'+
-        '<p class="flabel">Dónde estás</p><p class="ftxt">'+nx.s+'</p>'+
-        '<p class="flabel">Para subir un escalón</p><p class="ftxt gold">'+nx.n+'</p></div>';
+        '<p class="flabel">Dónde estás</p><p class="ftxt">'+nx.s+'</p></div>';   // 2-dic: fuera «Para subir un escalón»
     }
 
     var penTxt='';var pl=[];
@@ -979,15 +976,14 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
       warn+
       reto+ penTxt+
       '<h2 style="margin:40px 0 6px">Tu nivel bloque a bloque</h2>'+
-      '<p class="fine" style="margin:0 0 22px">Los nueve en orden, del 1 al 9: dónde estás en cada uno y qué te falta para subir. En todos hay un siguiente escalón, también en los que ya llevas bien.</p>'+
+      '<p class="fine" style="margin:0 0 22px">Los nueve en orden, del 1 al 9: dónde estás en cada uno.</p>'+
       fichas+ eco+
-      (BOTON==='lista'?'<div id="wlMount" style="max-width:640px;margin:36px auto 30px"></div>':'<div class="cta"><p class="eyebrow">Y ahora</p>'+
+      (BOTON==='lista'?'<div id="wlMount" style="max-width:640px;margin:36px auto 30px"></div>':'<div class="cta">'+
       (MODO_PRE
         ? '<h2 style="margin:0 0 12px">Ya tengo todo lo que necesito para estudiar tu caso</h2>'+
           '<p class="lead" style="margin:0 auto 20px">Me has contado dónde quieres llegar y qué te está frenando. Lo miro con calma y te escribo.</p>'+
           '<button class="btn" id="goCta">Terminar</button>'
-        : '<h2 style="margin:0 0 12px">¿Te gustaría dar un paso más para ser un verdadero líder PRO?</h2>'+
-          '<p class="lead" style="margin:0 auto 20px">Este informe te dice dónde estás. Formarte te permite construir dónde quieres estar.</p>'+
+        : '<h2 style="margin:0 0 20px">¿Te gustaría dar un paso más para ser un verdadero líder PRO?</h2>'+
           '<button class="btn" id="goCta">Sí, quiero saber más</button>')+'</div>')+
       '</div>';
     var goCta=document.getElementById('goCta');
