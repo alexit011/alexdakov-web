@@ -304,42 +304,47 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   };
   var Q=[
    {m:0,q:"La última vez que le explicaste a alguien cuál es tu rol… ¿Cuál de ellas usaste?",
-    o:[["Mi rol es que las cosas salgan. Si hace falta, las hago yo",1],["Mi rol es controlar que todo se haga como hay que hacerlo",2],["Mi rol es resolver lo que mi equipo no sabe resolver",3],["Mi rol es que mi gente crezca y haga cosas que antes hacía yo",4],["Mi rol es construir el sistema y a los líderes que hacen que esto funcione sin mí",5]]},
+    o:[["Que las cosas salgan, aunque las haga yo",1],["Controlar que todo se haga bien",2],["Resolver lo que mi equipo no sabe",3],["Que mi gente crezca y haga lo que hacía yo",4],["Construir un equipo que funcione sin mí",5]]},
    {m:0,q:"Necesitas que alguien haga algo que no le toca, y no puedes obligarle. ¿Qué haces?",
-    o:[["Se lo pido por jerarquía: para eso soy el jefe",1],["Le explico lo importante que es y le insisto hasta que acepte",2],["Le convenzo con mi argumento; se me da bien vender una idea",3],["Le enseño qué gana él y le pido que se comprometa en voz alta",4],["Sé qué palanca mueve a cada uno y uso la que toca en cada caso",5]]},
+    o:[["Se lo pido: para eso soy el jefe",1],["Le insisto hasta que acepte",2],["Le convenzo con buenos argumentos",3],["Le muestro qué gana y pido su compromiso",4],["Uso la palanca que mueve a esa persona",5]]},
    {m:1,q:"Si alguien de fuera visitara a tu equipo hoy, ¿dónde podría ver los valores del equipo?",
-    o:[["No están definidos",1],["Están escritos en algún sitio, pero nadie los recuerda",2],["Yo los tengo claros y se los repito cuando toca",3],["Están escritos como conductas concretas y los uso para corregir",4],["Cualquier persona del equipo los podría decir",5]]},
-   {m:1,q:"Si hoy preguntara a tres personas diferentes de tu equipo a dónde vais este año…",
-    o:[["Te dirían tres cosas distintas",1],["Te darían una cifra (el objetivo de facturación)",2],["Todos dirían lo mismo, porque lo he contado varias veces",3],["Te dirían el objetivo, y por qué es importante para todos",4],["Te dirían el objetivo y las acciones que están haciendo cada uno para llegar a él",5]]},
+    o:[["No están definidos",1],["Están escritos, pero nadie los recuerda",2],["Los tengo claros y los repito",3],["Escritos como conductas, y los uso para corregir",4],["Cualquiera del equipo te los diría",5]]},
+   {m:1,q:"Si hoy preguntara a tres personas diferentes de tu equipo a dónde vais este año… ¿Qué responderían?",
+    o:[["Tres cosas distintas",1],["Una cifra de facturación",2],["Lo mismo, porque lo repito mucho",3],["El objetivo y por qué importa",4],["El objetivo y qué hace cada uno para lograrlo",5]]},
    {m:2,q:"¿Cómo sabes hoy si tu equipo va bien?",
-    o:[["Nadie se queja. Todo va bien",1],["Yo reviso, pregunto y me entero",2],["Tenemos buenos resultados",3],["Cada persona tiene su objetivo medido y lo revisamos cada semana",4],["Cada uno mide sus objetivos, los ven todos y me llega un reporte sin pedirlo",5]]},
+    o:[["Nadie se queja",1],["Reviso y pregunto",2],["Por los resultados",3],["Cada uno tiene su objetivo y lo revisamos cada semana",4],["Cada uno mide lo suyo y me llega el reporte sin pedirlo",5]]},
    {m:2,q:"Los objetivos de tu equipo:",
-    o:[["No hay objetivos escritos por persona",1],["Los pongo yo y se los comunico",2],["Los pongo yo y los negociamos",3],["Cada uno escribe el suyo, con sus indicadores y fechas",4],["Cada uno escribe el suyo, y los cruza con los del resto",5]]},
+    o:[["No hay objetivos escritos",1],["Los pongo yo y los comunico",2],["Los pongo yo y los negociamos",3],["Cada uno escribe el suyo, con fechas",4],["Cada uno escribe el suyo y lo cruza con el resto",5]]},
    {m:3,q:"¿Hay alguna conversación incómoda que tengas ahora mismo?",
-    o:[["Tengo varias, y llevo meses dándoles vueltas",1],["Tengo una, y estoy esperando el momento correcto",2],["Las tengo en cualquier momento, improviso y para adelante",3],["La tengo esta semana y ya sé cómo voy a abrirla",4],["No tengo ninguna pendiente. Me las preparo y las abordo al momento",5]]},
+    o:[["Varias, y llevo meses dándoles vueltas",1],["Una, y espero el momento",2],["Las tengo sobre la marcha, improvisando",3],["La tengo esta semana y ya sé cómo abrirla",4],["Ninguna: las preparo y las abordo enseguida",5]]},
    {m:3,q:"Cuando alguien hace algo mal:",
-    o:[["Lo arreglo yo y no digo nada, no quiero problemas",1],["Se lo digo cuando pasa varias veces. Así tiene más peso",2],["Se lo digo cuando surge la ocasión",3],["Se lo digo rápido, con criterio, y acordamos una solución",4],["Busco el hecho, la consecuencia y el criterio, y abordo un plan para todas",5]]},
+    o:[["Lo arreglo yo y no digo nada",1],["Espero a que pase varias veces",2],["Se lo digo cuando surge",3],["Se lo digo rápido y acordamos una solución",4],["Hecho, consecuencia y plan para que no se repita",5]]},
    {m:4,q:"No puedes subir sueldos ni mejorar condiciones. ¿Con qué motivas?",
-    o:[["Poco puedo hacer: sin dinero no hay motivación",1],["Con buen rollo y cercanía",2],["Con reconocimiento, cuando alguien hace algo bien",3],["Con autonomía, progreso visible y responsabilidad nueva, según la persona",4],["Sé qué palanca mueve a cada uno y está escrita en su plan individual",5]]},
-   {m:4,q:"El plan de crecimiento de tu gente:",
-    o:[["No existe. Aquí se viene a trabajar",1],["Hablamos de futuro cuando alguien lo pide",2],["Sé quién quiere crecer y lo tengo en la cabeza",3],["Cada persona tiene su siguiente nivel escrito",4],["Cada persona trabaja en su siguiente nivel y revisamos sus indicadores de crecimiento cada trimestre",5]]},
+    o:[["Sin dinero no hay motivación",1],["Con buen rollo y cercanía",2],["Reconociendo lo que se hace bien",3],["Con autonomía y retos, según la persona",4],["Con la palanca de cada uno, escrita en su plan",5]]},
+   {m:4,q:"El plan de crecimiento de tu equipo…",
+    o:[["No existe: aquí se viene a trabajar",1],["Lo hablamos si alguien lo pide",2],["Sé quién quiere crecer",3],["Cada uno tiene su siguiente nivel escrito",4],["Cada uno trabaja su siguiente nivel y lo revisamos cada trimestre",5]]},
    {m:5,q:"Cómo eliges a quién fichas:",
-    o:[["Por currículum y por lo bien que me cae en la entrevista",1],["Por experiencia: que ya haya hecho esto mismo antes",2],["Por la entrevista. Hago preguntas trampa y veo cómo responde",3],["Con una prueba parecida al trabajo real",4],["Con pruebas, criterios de corrección, filtro de valores y referencias",5]]},
+    o:[["Por currículum y por cómo me cae",1],["Por experiencia en lo mismo",2],["Por la entrevista y preguntas trampa",3],["Con una prueba del trabajo real",4],["Con pruebas, criterios, valores y referencias",5]]},
    {m:5,q:"Cuando entra alguien nuevo:",
-    o:[["Se va enganchando poco a poco, le pongo con los antiguos y que aprenda",1],["Le explico yo lo básico los primeros días",2],["Tengo un plan para los primeros días, y lo vamos siguiendo",3],["Entra con los objetivos de su primera semana y su primer mes escritos",4],["Entra con los objetivos definidos a tres meses, con sus indicadores propios, y cada semana sabe cómo progresa",5]]},
+    o:[["Que aprenda de los antiguos",1],["Le explico yo lo básico",2],["Sigue un plan para los primeros días",3],["Entra con objetivos escritos para su primer mes",4],["Entra con objetivos a tres meses y seguimiento semanal",5]]},
    {m:6,q:"Te vas una semana entera sin mirar el móvil. Al volver:",
-    o:[["No me voy una semana. No puedo",1],["Volvería a un montón de cosas paradas esperándome",2],["Funcionaría, pero tendría que dejar muchas cosas atadas antes de irme",3],["Funcionaría, y lo sé porque ya ha pasado",4],["Funcionaría, y alguna cosa hasta mejoraría sin mí",5]]},
+    o:[["No puedo irme una semana",1],["Volvería a muchas cosas paradas",2],["Funcionaría, si lo dejo todo atado",3],["Funcionaría: ya ha pasado",4],["Funcionaría, y algo hasta mejoraría",5]]},
    {m:6,q:"Los procesos de tu equipo:",
-    o:[["Cada uno sabe hacer lo suyo. Por eso somos un equipo",1],["Los sé yo y se los explico a cada uno",2],["Hay algo escrito, pero está desactualizado",3],["Las tareas críticas tienen su proceso escrito y su punto de control",4],["Los documenta quien hace el trabajo, yo los reviso, y todo el mundo los conoce",5]]},
+    o:[["Cada uno sabe lo suyo",1],["Los sé yo y los explico",2],["Hay algo escrito, pero desactualizado",3],["Lo crítico tiene su proceso y su control",4],["Los escribe quien los hace y todos los conocen",5]]},
    {m:7,q:"¿Cómo te organizas la semana?",
-    o:[["La marcan los fuegos. Entro, veo qué hay y según eso hago mi plan",1],["Tengo mi lista de cosas y voy tachando lo que puedo",2],["Intento bloquear tiempo para mi, pero se me cae casi siempre",3],["Tengo bloques diferenciados para dirigir, crear y estar disponible, y un día sin reuniones",4],["Todo el equipo tiene bloques definidos que encajan con los míos, y un sistema que funciona de manera predecible",5]]},
+    o:[["La marcan los fuegos",1],["Con una lista que voy tachando",2],["Bloqueo tiempo, pero casi nunca lo cumplo",3],["Con bloques para dirigir, crear y atender",4],["Mis bloques encajan con los de todo el equipo",5]]},
    {m:7,q:"La IA en tu trabajo de líder:",
-    o:[["No la uso",1],["La he probado para escribir algún texto",2],["La uso casi a diario, para preguntarle cosas",3],["Tengo dos o tres usos fijos que me ahorran horas cada semana",4],["Tengo agentes montados sobre mis propios sistemas y los del equipo, que conocen nuestros procesos, analizan nuestros datos, y proponen mejoras constantes",5]]},
-   {m:8,q:"Cada semana, de tus tareas…",
-    o:[["No sale nada. Cada semana entra más",1],["Sale algo cuando ya no puedo más",2],["Intento soltar cosas a medida que puedo",3],["Sale algo todas las semanas, con nombre y fecha",4],["Salen tres cosas cada semana, solo reviso los indicadores",5]]},
+    o:[["No la uso",1],["La he probado para algún texto",2],["Le pregunto cosas casi a diario",3],["Dos o tres usos fijos que me ahorran horas",4],["Agentes con nuestros datos que proponen mejoras",5]]},
+   {m:8,q:"Cada semana, de tus tareas… ¿qué sueltas?",
+    o:[["No suelto nada; cada semana entra más",1],["Suelto algo cuando ya no puedo más",2],["Intento soltar cuando puedo",3],["Suelto algo cada semana, con nombre y fecha",4],["Suelto tres cosas por semana y solo reviso indicadores",5]]},
    {m:8,q:"De todo lo que te llega cada día:",
-    o:[["Lo atiendo todo. Si me llega, es importante",1],["Priorizo por lo que más urge",2],["Sé lo que importa, pero acabo apagando fuegos",3],["Tengo claro qué miro cada día, qué cada semana y qué no miro nunca",4],["Me avisan solo cuando algo se sale de lo previsto",5]]}
+    o:[["Lo atiendo todo",1],["Priorizo lo que más urge",2],["Sé lo que importa, pero apago fuegos",3],["Sé qué miro a diario, cada semana y nunca",4],["Solo me avisan si algo se sale de lo previsto",5]]}
   ];
+  /* 2-dic: orden de presentación, de lo más fácil a lo más abstracto (la IA al final).
+     id = posición original: así el Sheet guarda las respuestas en las mismas columnas P1..P18. */
+  var ORDEN=[14,12,7,4,17,6,11,10,8,1,0,3,2,5,9,13,16,15];
+  Q=ORDEN.map(function(i){var x=Q[i];x.id=i;return x;});
+  function enOrdenOriginal(a){var r=[];for(var k=0;k<Q.length;k++)r[Q[k].id]=a[k];return r;}
   var SCALE=["Ninguna","Una","Dos o tres","Casi cada semana","Varias por semana"];
   var PEN=[0,0.25,0.5,0.75,1];
   var T=[
@@ -650,9 +655,9 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
 
   function render(){
     if(idx>=Q.length){phase='bridge';return bridge();}
-    phase='q';if(idx===5)paso('pregunta-6',3);if(idx===11)paso('pregunta-12',4);
+    phase='q';paso('pregunta-'+(idx+1),idx<5?2+(idx+1)/10:idx<11?3+(idx-5)/10:4+(idx-11)/10);   // 2-dic: cada pregunta
     var opts=order[idx];
-    var h='<div class="screen">'+bar(done())+'<div class="meta"><span>Pregunta '+(idx+1)+' / '+Q.length+'</span><span>'+MODS[Q[idx].m].b+'</span></div>'+
+    var h='<div class="screen">'+bar(done())+'<div class="meta"><span>Pregunta '+(idx+1)+' / '+Q.length+'</span></div>'+
       '<div class="qhead"><span class="qidx">'+(idx+1)+'</span><div class="qwrap">'+
       '<p class="qblock">'+MODS[Q[idx].m].n+'</p><h2 class="qtitle">'+Q[idx].q+'</h2></div></div><div class="opts">';
     for(var i=0;i<opts.length;i++){var sel=answers[idx]===opts[i][1]?' sel':'';h+='<button class="opt'+sel+'" data-l="'+opts[i][1]+'">'+opts[i][0]+'</button>';}
@@ -829,7 +834,7 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
       pais:k.pais||'',pais_codigo:k.pais_codigo||'',whatsapp:k.whatsapp||'',
       personas:ctx.personas,factura:ctx.factura,facturacion:ctx.facturacion,sueldo_medio:ctx.sueldo,moneda:ctx.moneda,
       page:location.pathname,utm_source:(new URLSearchParams(location.search).get('utm_source')||''),
-      respuestas:answers.slice(),trampas:tans.slice(),
+      respuestas:enOrdenOriginal(answers),trampas:tans.slice(),
       nivel_global:r.global,aplicacion:r.mad,capacidad:r.u,perdida_anual:Math.round(r.loss),
       setting_hecho:false,ts:new Date().toISOString()};
     for(var m=0;m<9;m++)lead['m'+(m+1)]=r.mods[m];
