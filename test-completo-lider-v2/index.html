@@ -684,16 +684,16 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   function bridge(){
     phase='bridge';paso('preguntas-fin',5);
     slide('Segunda parte','Y ahora, la parte más cualitativa',
-      'Seis preguntas sobre lo que has hecho <strong>las últimas cuatro semanas</strong>. No sobre lo que intentas hacer, ni sobre lo que te gustaría: sobre <strong>lo que ha pasado</strong>.',
+      'Seis preguntas sobre lo que has hecho <strong>en este último mes</strong>. No sobre lo que intentas hacer, ni sobre lo que te gustaría: sobre <strong>lo que ha pasado</strong>.',
       'Seguir',function(){phase='t';tdx=0;renderT();},function(){phase='q';idx=Q.length-1;render();});
   }
 
   function renderT(){
     if(tdx>=T.length){phase='calcIntro';return calcIntro();}
     phase='t';if(tdx===0)paso('trampas',6);
-    var h='<div class="screen">'+bar(done())+'<div class="meta"><span>Trampa '+(tdx+1)+' / '+T.length+'</span><span>Las últimas 4 semanas</span></div>'+
+    var h='<div class="screen">'+bar(done())+'<div class="meta"><span>Trampa '+(tdx+1)+' / '+T.length+'</span></div>'+
       '<div class="qhead"><span class="qidx">'+(tdx+1)+'</span><div class="qwrap">'+
-      '<p class="qblock">En las últimas cuatro semanas</p><h2 class="qtitle">¿Cuántas veces '+T[tdx].q.replace('…','')+'?</h2></div></div><div class="opts">';
+      '<p class="qblock" style="font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--gold-soft)">En este último mes…</p><h2 class="qtitle">¿Cuántas veces '+T[tdx].q.replace('…','')+'?</h2></div></div><div class="opts">';
     for(var i=0;i<SCALE.length;i++){var sel=tans[tdx]===i?' sel':'';h+='<button class="opt'+sel+'" data-i="'+i+'">'+SCALE[i]+'</button>';}
     h+='</div><div class="nav"><button class="back" id="back">&#8592; Anterior</button></div></div>';
     montar(h);
