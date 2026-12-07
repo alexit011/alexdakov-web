@@ -37,6 +37,10 @@
 
 ## Blog de liderazgo
 - [Blog](https://alexdakov.com/blog/): Artículos de Alex Dakov sobre liderazgo, alto rendimiento y neurociencia de la motivación.
+- [Asertividad en el trabajo: qué es y ejemplos para decir lo que piensas](https://alexdakov.com/blog/asertividad/): Qué es la asertividad, en qué se diferencia de ser pasivo o agresivo, 4 técnicas que funcionan y ejemplos de frases asertivas para el trabajo.
+- [Burnout: qué es, síntomas y lo que aprendí cuando me tocó a mí](https://alexdakov.com/blog/burnout/): Qué es el síndrome de burnout según la OMS, sus síntomas, las 6 causas que más pesan en el trabajo y qué puede hacer un líder para evitarlo.
+- [Convención anual de ventas: cómo diseñar una agenda que mueva al equipo](https://alexdakov.com/blog/convencion-anual-de-ventas/): Cómo organizar una convención anual de ventas o de empresa: para qué sirve, agenda tipo de día y medio y los errores que la convierten en un viaje caro.
+- [Inteligencia emocional en el liderazgo: qué es y cómo se entrena](https://alexdakov.com/blog/inteligencia-emocional/): Qué es la inteligencia emocional, sus 5 componentes, qué pasa en el cerebro cuando un jefe pierde los nervios y 5 ejercicios para entrenarla.
 - [Feedback en el trabajo: qué es, tipos y cómo darlo sin apagar a nadie](https://alexdakov.com/blog/feedback-en-el-trabajo/): Feedback: qué es, los tipos que existen y un método en 4 pasos para darlo a tu equipo sin que nadie se cierre. Con lo que dice la neurociencia.
 - [Qué es el liderazgo (y qué es un líder de verdad)](https://alexdakov.com/blog/que-es-el-liderazgo/): Qué es el liderazgo, qué es un líder, en qué se diferencia de gestionar y los 5 mitos más comunes, con la definición que me ha dejado dirigir equipos durante 15 años.
 - [Síndrome del impostor: por qué lo sienten los buenos líderes (y qué hacer)](https://alexdakov.com/blog/sindrome-del-impostor/): Qué es el síndrome del impostor, las señales para reconocerlo, por qué es tan frecuente en quien dirige equipos y 5 formas de gestionarlo, contado por alguien que lo ha vivido.
