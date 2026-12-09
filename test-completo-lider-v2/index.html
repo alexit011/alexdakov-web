@@ -730,28 +730,32 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     tPantalla=Date.now();window.scrollTo(0,0);
     var mb=app.querySelectorAll('#c_mon .opt');
     for(var k=0;k<mb.length;k++)mb[k].onclick=function(){
-      ctx.moneda=this.getAttribute('data-v');
+      ctx.moneda=this.getAttribute('data-v');paso('equipo-toca-moneda',8.1);
       for(var j=0;j<mb.length;j++)mb[j].className='opt';
       this.className='opt sel';
       var sy=app.querySelectorAll('.c_sym');for(var q=0;q<sy.length;q++)sy[q].textContent=simb();
     };
     var fb=app.querySelectorAll('#c_fact .opt');
     for(var i=0;i<fb.length;i++)fb[i].onclick=function(){
-      ctx.factura=this.getAttribute('data-v');
+      ctx.factura=this.getAttribute('data-v');paso('equipo-toca-factura',8.3);paso('equipo-factura-'+ctx.factura,8.31);
       for(var j=0;j<fb.length;j++)fb[j].className='opt';
       this.className='opt sel';
       document.getElementById('c_revF').style.display=ctx.factura==='si'?'block':'none';
     };
+    /* 9-dic: medir qué campo frena en «Tu equipo» (avisos anónimos, uno por campo y visita) */
+    [['c_people','personas',8.2],['c_rev','facturacion',8.4],['c_sal','sueldo',8.5]].forEach(function(c){
+      var el=document.getElementById(c[0]);if(el)el.addEventListener('input',function(){paso('equipo-toca-'+c[1],c[2]);});
+    });
     document.getElementById('c_back').onclick=calcIntro;
     document.getElementById('c_next').onclick=function(){
       var p=document.getElementById('c_people').value.trim(),s=document.getElementById('c_sal').value.trim();
       var rv=document.getElementById('c_rev')?document.getElementById('c_rev').value.trim():'';
-      var e=document.getElementById('c_err');
+      var e=document.getElementById('c_err');paso('equipo-pulsa-seguir',8.6);
       p=aNum(p);s=aNum(s);rv=aNum(rv);
-      if(!(p>=1)){return fallo(e,'Dime a cuántas personas diriges.');}
-      if(!ctx.factura){return fallo(e,'Dime si tu área factura.');}
-      if(ctx.factura==='si'&&!(rv>=10000)){return fallo(e,'Escribe la facturación anual aproximada.');}
-      if(!(s>=300)){return fallo(e,'Revisa el sueldo medio mensual.');}
+      if(!(p>=1)){paso('equipo-error-personas',8.7);return fallo(e,'Dime a cuántas personas diriges.');}
+      if(!ctx.factura){paso('equipo-error-factura',8.7);return fallo(e,'Dime si tu área factura.');}
+      if(ctx.factura==='si'&&!(rv>=10000)){paso('equipo-error-facturacion',8.7);return fallo(e,'Escribe la facturación anual aproximada.');}
+      if(!(s>=300)){paso('equipo-error-sueldo',8.7);return fallo(e,'Revisa el sueldo medio mensual.');}
       ctx.personas=Math.round(p);ctx.sueldo=s;ctx.facturacion=ctx.factura==='si'?rv:0;paso('equipo-hecho',9);
       if(MODO_PRE){preSalto();}else{capture();}
     };
