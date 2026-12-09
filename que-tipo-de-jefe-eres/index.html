@@ -170,6 +170,27 @@
     border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;font-size:16px}
   .field textarea:focus{outline:none;border-color:var(--acc);background:rgba(201,169,97,.07)}
   .field textarea::placeholder{color:var(--muted);opacity:.55}
+  /* 9-dic: presetting y WhatsApp, igual que el Test Líder PRO */
+  .field select{width:100%;background:var(--bg2);border:1px solid var(--line-soft);border-radius:11px;color:var(--ink);
+    font-family:var(--sans);font-size:16px;font-weight:300;padding:14px 16px;outline:none;-webkit-appearance:none;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--acc) 50%),linear-gradient(135deg,var(--acc) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+  .field select:focus{border-color:var(--acc)}
+  .tel{display:flex;gap:8px;align-items:stretch}
+  .tel .pref{display:flex;align-items:center;padding:0 14px;border:1px solid var(--line-soft);border-radius:11px;background:var(--bg2);
+    color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tel input{flex:1;min-width:0}
+  .field .nota{font-size:12.5px;color:var(--muted);margin:6px 0 0;opacity:.85}
+  .sitem{margin:0 0 24px}
+  .sarea.big{font-size:17px;min-height:132px}
+  .shint{font-size:12px;color:var(--muted);margin:10px 0 0;opacity:.8}
+  @media (hover:none){.shint{display:none}}
+  .sq{display:block;font-family:var(--serif);font-size:19px;line-height:1.35;margin:0 0 10px;color:var(--ink)}
+  .sarea{width:100%;background:linear-gradient(180deg,rgba(240,235,224,.045),rgba(240,235,224,.012));
+    border:1px solid var(--line-soft);border-radius:13px;
+    color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15.5px;line-height:1.6;padding:14px 16px;resize:vertical}
+  .sarea:focus{outline:none;border-color:var(--acc);background:rgba(201,169,97,.06)}
+  .sarea::placeholder{color:var(--muted);opacity:.55}
   .cta{border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,rgba(201,169,97,.13),rgba(201,169,97,.04));
     padding:30px 26px;margin:22px 0 0;text-align:center}
   .cta .lead{margin-left:auto;margin-right:auto}
@@ -293,6 +314,95 @@
     {s:"Tienes el día a día en su sitio.",n:"Haz que te avisen solo cuando algo se salga de lo normal."}]
   ];
 
+  /* ===== 9-dic · PRESETTING, igual que el Test Líder PRO ===== */
+  // Moneda de la pregunta de inversión: por la zona horaria (Europa -> euros; resto -> dólares).
+  var ctx={moneda:(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta)/.test(tz)?'EUR':'USD';}catch(e){return 'EUR';}})()};
+  function usd(){return ctx.moneda==='USD';}
+  // Paises del formulario (1-dic): [codigo ISO, nombre, prefijo telefonico]. Preseleccion por zona horaria.
+  var PAISES=[['ES','España','34'],['MX','México','52'],['AR','Argentina','54'],['CO','Colombia','57'],['CL','Chile','56'],
+    ['PE','Perú','51'],['VE','Venezuela','58'],['EC','Ecuador','593'],['GT','Guatemala','502'],['CU','Cuba','53'],['BO','Bolivia','591'],
+    ['DO','República Dominicana','1'],['HN','Honduras','504'],['PY','Paraguay','595'],['SV','El Salvador','503'],['NI','Nicaragua','505'],
+    ['CR','Costa Rica','506'],['PA','Panamá','507'],['UY','Uruguay','598'],['PR','Puerto Rico','1'],['US','Estados Unidos','1'],
+    ['PT','Portugal','351'],['XX','Otro país','']];
+  function paisInicial(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    var M={'Europe/Madrid':'ES','Atlantic/Canary':'ES','Africa/Ceuta':'ES','Europe/Lisbon':'PT','America/Bogota':'CO','America/Santiago':'CL',
+      'America/Lima':'PE','America/Caracas':'VE','America/Guayaquil':'EC','America/Guatemala':'GT','America/Havana':'CU','America/La_Paz':'BO',
+      'America/Santo_Domingo':'DO','America/Tegucigalpa':'HN','America/Asuncion':'PY','America/El_Salvador':'SV','America/Managua':'NI',
+      'America/Costa_Rica':'CR','America/Panama':'PA','America/Montevideo':'UY','America/Puerto_Rico':'PR'};
+    if(M[tz])return M[tz];
+    if(/^America\/(Mexico_City|Monterrey|Tijuana|Cancun|Merida|Chihuahua|Hermosillo|Mazatlan|Matamoros|Bahia_Banderas|Ojinaga|Ciudad_Juarez)$/.test(tz))return 'MX';
+    if(/^America\/Argentina\//.test(tz)||tz==='America/Buenos_Aires')return 'AR';
+    if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise)$/.test(tz)||/^America\/Indiana\//.test(tz))return 'US';
+    }catch(e){}return '';}
+  var CONTACTO={pais:paisInicial(),wa:'',elegido:false};   // elegido = lo confirmo la persona en un formulario
+  function paisDe(c){for(var i=0;i<PAISES.length;i++)if(PAISES[i][0]===c)return PAISES[i];return null;}
+  // 2-dic: el PAIS va en el formulario del email; el WHATSAPP, en una pantalla al final del presetting.
+  function camposPais(){
+    var ops='<option value="">Elige tu país</option>';
+    for(var i=0;i<PAISES.length;i++)ops+='<option value="'+PAISES[i][0]+'"'+(CONTACTO.pais===PAISES[i][0]?' selected':'')+'>'+PAISES[i][1]+'</option>';
+    return '<div class="field"><label for="f_pais">País</label><select id="f_pais" autocomplete="country">'+ops+'</select></div>';
+  }
+  function camposWhatsapp(){
+    var p=paisDe(CONTACTO.pais);
+    return '<div class="field"><label for="f_wa">WhatsApp</label><div class="tel"><span class="pref" id="f_pref">'+(p&&p[2]?'+'+p[2]:'+')+'</span>'+
+      '<input id="f_wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Tu número" value="'+esc(CONTACTO.wa)+'"></div>'+
+      '<p class="nota">Solo para hablar contigo de tu caso.</p></div>';
+  }
+  function conectarContacto(){
+    var sel=document.getElementById('f_pais'),pref=document.getElementById('f_pref'),wa=document.getElementById('f_wa');
+    if(sel)sel.onchange=function(){CONTACTO.pais=sel.value;var p=paisDe(sel.value);if(pref)pref.textContent=p&&p[2]?'+'+p[2]:'+';};
+    if(wa)wa.oninput=function(){CONTACTO.wa=wa.value;};
+  }
+  // {pais, pais_codigo} o texto de error
+  function leerPais(){
+    var sel=document.getElementById('f_pais'); if(sel)CONTACTO.pais=sel.value;
+    var p=paisDe(CONTACTO.pais); if(!p)return 'Elige tu país.';
+    CONTACTO.elegido=true;
+    return {pais:p[0]==='XX'?'':p[1],pais_codigo:p[0]==='XX'?'':p[0]};
+  }
+  // {pais, pais_codigo, whatsapp} o texto de error. WhatsApp en formato internacional (+52...).
+  function leerContacto(){
+    var k=leerPais(); if(typeof k==='string')return k;
+    var wa=document.getElementById('f_wa'); CONTACTO.wa=wa?wa.value:'';
+    var p=paisDe(CONTACTO.pais);
+    var t=String(CONTACTO.wa||'').trim(),dig=t.replace(/[^\d]/g,'');
+    if(!dig)return 'Escribe tu número de WhatsApp.';
+    if(/^(\+|00)/.test(t)){dig=t.replace(/^00/,'').replace(/[^\d]/g,'');}
+    else{ if(!p[2])return 'Escribe tu WhatsApp con el prefijo de tu país (por ejemplo +52…).'; dig=p[2]+dig; }
+    if(dig.length<8||dig.length>15)return 'Revisa tu número de WhatsApp.';
+    k.whatsapp='+'+dig; return k;
+  }
+  function invOpts(){return usd()?["US$ 0 a 2.000","US$ 2.000 a 5.000","US$ 5.000 a 10.000","Más de US$ 10.000"]
+    :["0 a 2.000 €","2.000 € a 5.000 €","5.000 € a 10.000 €","Más de 10.000 €"];}
+
+  var SET=[
+   {k:"objetivo",q:"¿Dónde te gustaría estar dentro de 6 meses?",
+    ph:"Escríbelo con tus palabras: qué quieres que sea distinto."},
+   {k:"distancia",q:"¿A qué distancia estás hoy de eso?",
+    ph:"¿Qué te falta exactamente para llegar?"},
+   {k:"bloqueo",q:"¿Qué es lo que más te frena ahora mismo?",
+    ph:"Lo que de verdad te está parando, dentro y fuera de ti."},
+   {k:"impacto",q:"¿Cómo crees que afecta esto a tu crecimiento profesional?",
+    ph:"Dónde crees que podrías llegar."},
+   {k:"tiempo",q:"¿Cuánto tiempo a la semana puedes dedicarle de verdad?",
+    ph:"Sé realista: cuántas horas."},
+   {k:"inversion",q:"¿Cuánto estás dispuesto a invertir en llevar tu perfil profesional al siguiente nivel?",
+    opts:["0 a 2.000 €","2.000 € a 5.000 €","5.000 € a 10.000 €","Más de 10.000 €"]},
+   {k:"cuando",q:"¿Cuándo estás dispuesto a empezar?",
+    ph:"Define tu nivel de compromiso con tus objetivos."}
+  ];
+  // Una pregunta por pantalla, estilo Typeform (20-nov): con 4 abiertas de golpe se iba la mitad.
+  var SPAGES=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]];
+  var sans=new Array(SET.length).fill(''), spage=0;
+
+  var tPantalla=0;
+  function montar(h){app.innerHTML=h;tPantalla=Date.now();
+    try{var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();}catch(e){}
+    window.scrollTo(0,0);}
+  function fallo(el,m){el.textContent=m;try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}}
+  function rebote(){return Date.now()-tPantalla<350;}
+
   /* ===== Estado ===== */
   var app=document.getElementById('app');
   var idx=0,tdx=0,answers=[],tans=[],order=[],lead={},phase='intro',RES=null;
@@ -336,7 +446,7 @@
       '<p class="fine" style="margin:16px auto 0;max-width:460px">5 minutos · es gratis · nadie lo va a ver</p>'+
       '</div>';
     document.getElementById('go').onclick=function(){
-      idx=0;tdx=0;answers=[];tans=[];lead={};phase='q';
+      idx=0;tdx=0;answers=[];tans=[];lead={};sans=new Array(SET.length).fill('');spage=0;phase='q';
       order=Q.map(function(x){return shufQ(x.o);});render();
     };
   }
@@ -381,7 +491,7 @@
     var h='<div class="screen">'+bar(done())+
       '<div class="meta"><span>Pregunta '+(Q.length+tdx+1)+' / '+(Q.length+T.length)+'</span><span></span></div>'+
       '<div class="qhead"><span class="qidx">'+(Q.length+tdx+1)+'</span><div class="qwrap">'+
-      '<h2 class="qtitle">¿Cuántas veces '+T[tdx].q+'?</h2></div></div><div class="opts">';
+      '<p class="qblock" style="font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--acc2)">En este último mes…</p><h2 class="qtitle">¿Cuántas veces '+T[tdx].q+'?</h2></div></div><div class="opts">';
     for(var i=0;i<SCALE.length;i++){
       var sel=tans[tdx]===i?' sel':'';
       h+='<button class="opt'+sel+'" data-i="'+i+'">'+SCALE[i]+'</button>';
@@ -421,7 +531,7 @@
       lead={source:'que-tipo-de-jefe-eres',nombre:n,email:e,reto:reto,
         resultado:NIV[r.global].n,puntuacion:r.media.toFixed(2),
         respuestas:answers.slice(),comportamiento:tans.slice(),
-        quiere_info:false,page:location.pathname,
+        quiere_info:false,setting_hecho:false,pais:'',pais_codigo:'',whatsapp:'',page:location.pathname,
         utm_source:(new URLSearchParams(location.search).get('utm_source')||''),
         ts:new Date().toISOString()};
       for(var m=0;m<9;m++)lead['b'+(m+1)]=r.bandas[m]+1;
@@ -486,14 +596,98 @@
       rend+
       '<div class="cta"><p class="eyebrow">Y ahora</p>'+
       '<h2 style="margin:0 0 12px">¿Quieres que te cuente cómo se pasa de aquí a buen jefe?</h2>'+
-      '<p class="lead" style="margin:0 auto 20px">Te mando información del programa donde enseño esto mismo, paso a paso. Sin compromiso: lo miras y decides.</p>'+
-      '<button class="btn" id="goCta">Sí, quiero más información</button></div>'+
+      '<button class="btn" id="goCta" style="margin-top:8px">Sí, quiero más información</button></div>'+
       '</div>';
     document.getElementById('goCta').onclick=function(){
-      lead.quiere_info=true;submitLead();gracias();
+      lead.quiere_info=true;submitLead();phase='setQ';spage=0;renderS();
     };
     window.scrollTo(0,0);
   }
+
+  /* ===== Presetting ===== */
+  function renderS(){
+    if(spage>=SPAGES.length){enviarSetting();return pedirWhatsapp();}
+    phase='setQ';
+    var from=SPAGES[spage][0],to=SPAGES[spage][1],uno=(to-from===1);
+    var h='<div class="screen">'+bar(done())+'<div class="meta"><span>'+(uno?'Pregunta '+(spage+1)+' / '+SPAGES.length:'Dónde estás y dónde quieres llegar')+'</span><span>'+(uno?'Tu caso':(spage+1)+' / '+SPAGES.length)+'</span></div>';
+    if(spage===0)h+='<p class="lead" style="margin:0 0 18px">Para poder trabajar contigo necesitamos analizar tu caso: entender el valor que podemos aportarte y cómo podemos hacer que vayas al siguiente nivel.</p>';
+    for(var i=from;i<to;i++){
+      h+=uno
+        ? '<div class="sitem"><h2 class="qtitle" style="margin:0 0 22px"><label for="s'+i+'">'+SET[i].q+'</label></h2>'
+        : '<div class="sitem"><label class="sq" for="s'+i+'">'+SET[i].q+'</label>';
+      if(SET[i].opts){
+        var OP=SET[i].k==='inversion'?invOpts():SET[i].opts;
+        h+='<div class="opts sopts" data-i="'+i+'">';
+        for(var z=0;z<OP.length;z++){
+          var sl=sans[i]===OP[z]?' sel':'';
+          h+='<button type="button" class="opt'+sl+'" data-v="'+esc(OP[z])+'">'+OP[z]+'</button>';
+        }
+        h+='</div>';
+      }else{
+        h+='<textarea id="s'+i+'" class="sarea'+(uno?' big':'')+'" rows="'+(uno?4:3)+'" placeholder="'+SET[i].ph+'">'+esc(sans[i]||'')+'</textarea>'+
+          (uno?'<p class="shint">Pulsa Enter para seguir · Mayús + Enter para un salto de línea</p>':'');
+      }
+      h+='</div>';
+    }
+    h+='<div class="err" id="s_err"></div><button class="btn" id="s_next">Seguir</button>'+
+      '<div class="nav center"><button class="back" id="s_back">&#8592; Anterior</button></div></div>';
+    montar(h);
+    var boxes=app.querySelectorAll('.sopts');
+    for(var x=0;x<boxes.length;x++)(function(box){
+      var bi=+box.getAttribute('data-i'),bb=box.querySelectorAll('.opt');
+      for(var y=0;y<bb.length;y++)bb[y].onclick=function(){
+        if(rebote())return;
+        sans[bi]=this.getAttribute('data-v');
+        for(var w=0;w<bb.length;w++)bb[w].className='opt';
+        this.className='opt sel';
+        // Con una sola pregunta, elegir ya avanza (como en las 18 del test).
+        if(uno){var sp=spage;setTimeout(function(){if(spage!==sp||phase!=='setQ')return;var n=document.getElementById('s_next');if(n)n.click();},250);}
+      };
+    })(boxes[x]);
+    function grab(){for(var i=from;i<to;i++){var el=document.getElementById('s'+i);if(el)sans[i]=el.value.trim();}}
+    document.getElementById('s_back').onclick=function(){grab();if(spage===0){report(RES);}else{spage--;renderS();}};
+    document.getElementById('s_next').onclick=function(){
+      grab();
+      for(var i=from;i<to;i++){
+        if(SET[i].opts){if(!sans[i]){document.getElementById('s_err').textContent='Elige una de las opciones.';return;}}
+        else if(!sans[i]||sans[i].length<3){document.getElementById('s_err').textContent=uno?'Escribe tu respuesta para seguir.':'Te falta alguna respuesta.';return;}
+      }
+      spage++;renderS();
+    };
+    if(uno){
+      var ta=app.querySelector('.sarea');
+      if(ta){
+        ta.onkeydown=function(ev){if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();document.getElementById('s_next').click();}};
+        try{ta.focus({preventScroll:true});var L=ta.value.length;ta.setSelectionRange(L,L);}catch(e){}
+      }
+    }
+  }
+
+  function pedirWhatsapp(){
+    phase='whatsapp';
+    var sinPais=!CONTACTO.elegido;   // enlace personalizado: aun no lo ha elegido (solo lo adivinamos)
+    montar('<div class="screen">'+bar(100)+'<div class="meta"><span>Último paso</span><span>Tu caso</span></div>'+
+      '<h2 style="margin-bottom:22px">¿A qué WhatsApp te escribimos?</h2>'+
+      '<div class="form" style="margin:0 auto">'+(sinPais?camposPais():'')+camposWhatsapp()+
+        '<div class="err" id="f_err"></div>'+
+        '<button class="btn" id="wa_ok" style="margin-top:4px">Enviar</button>'+
+      '</div></div>');
+    conectarContacto();
+    var w=document.getElementById('f_wa'); try{w.focus({preventScroll:true});}catch(e){}
+    document.getElementById('wa_ok').onclick=function(){
+      if(rebote())return;
+      var k=leerContacto(); if(typeof k==='string'){return fallo(document.getElementById('f_err'),k);}
+      lead.pais=k.pais;lead.pais_codigo=k.pais_codigo;lead.whatsapp=k.whatsapp;
+      if(LEAD_ENDPOINT){try{fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({source:'que-tipo-de-jefe-eres-whatsapp',email:lead.email,nombre:lead.nombre,pais:k.pais,pais_codigo:k.pais_codigo,whatsapp:k.whatsapp})});}catch(e){}}
+      return gracias();
+    };
+  }
+  function enviarSetting(){
+    var s={};for(var i=0;i<SET.length;i++)s[SET[i].k]=sans[i];
+    lead.setting=s;lead.setting_hecho=true;submitLead();
+  }
+
 
   /* ===== Gracias ===== */
   function shareBox(){
@@ -525,8 +719,8 @@
     app.innerHTML='<div class="screen center">'+
       '<div class="lock">◆</div>'+
       '<p class="eyebrow">Recibido</p>'+
-      '<h1 style="margin-bottom:14px">Te escribo yo<br>en un momento</h1>'+
-      '<p class="lead" style="margin:0 auto 10px">Te mando la información al correo que me has dejado. Mientras tanto, empieza por las dos cosas que te he dado para esta semana.</p>'+
+      '<h1 style="margin-bottom:14px">Analizaremos tu caso<br>y te contactaremos en breve</h1>'+
+      '<p class="lead" style="margin:0 auto 10px">Gracias por completar toda la información. La analizaremos con detenimiento y te escribimos de vuelta. Nuestros programas tienen plazas reducidas para poder dar una atención personalizada, y nos tomamos muy en serio la selección de las personas que trabajan con nosotros: construir líderes PRO es nuestro mayor indicador de éxito.</p>'+
       shareBox()+'</div>';
     wireShare();
     window.scrollTo(0,0);
