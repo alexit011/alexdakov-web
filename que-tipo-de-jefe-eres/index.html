@@ -228,8 +228,8 @@
 
   /* ===== Los tres resultados ===== */
   var NIV={
-   1:{n:"Mal jefe",d:"Hoy tu equipo saca el trabajo a pesar de ti, no gracias a ti. La buena noticia: casi nada de esto es cuestión de carácter. Son cosas que se aprenden."},
-   2:{n:"Jefe medio",d:"Ni mal ni bien: vas sacando. El problema es que todo depende de que tú empujes, y eso cansa y no crece."},
+   1:{n:"Mal jefe",d:"Hoy tu equipo saca el trabajo a pesar de ti, no gracias a ti. Eres la piedra que les frena, y la mayoría preferirían quedarse en casa a ir a trabajar. La buena noticia: nada de esto es cuestión de carácter. Son cosas que se aprenden y se pueden cambiar."},
+   2:{n:"Jefe medio",d:"Ni mal ni bien: vas sacando. El problema es que todo depende de que tú empujes, y eso agota y te hace vivir estancado."},
    3:{n:"Buen jefe",d:"Tu equipo funciona y se nota. El siguiente salto es que funcione igual de bien cuando tú no estás."}
   };
 
@@ -569,20 +569,20 @@
     }
 
     var filas=[
-      {q:'×5',t:'Mal jefe',d:'Saca el trabajo de 5 personas'},
-      {q:'×10',t:'Jefe medio',d:'Saca el trabajo de 10 personas'},
-      {q:'×20',t:'Buen jefe',d:'Saca el trabajo de 20 personas'}
+      {t:'Un mal jefe',d:'Es como si trabajaran 5 personas'},
+      {t:'Un jefe medio',d:'Saca el trabajo de 10 personas'},
+      {t:'Un buen jefe',d:'Tiene un equipo que trabaja como 20 personas'}
     ];
-    var rend='<div class="rend"><p class="eyebrow">Por qué importa esto</p>'+
-      '<h2 class="rendh">La misma gente rinde el doble o la mitad según quién la dirige</h2>'+
-      '<p class="rendsub">Con un equipo de 10 personas, esto es lo que saca cada tipo de jefe:</p>';
+    var rend='<div class="rend">'+
+      '<h2 class="rendh">Las mismas personas pueden rendir el doble o la mitad según quién las dirige</h2>'+
+      '<p class="rendsub">Con un equipo de 10 personas:</p>';
     for(var i=0;i<3;i++){
       var tuya=(i===r.global-1);
-      rend+='<div class="fila'+(tuya?' tuya':'')+'"><span class="fq">'+filas[i].q+'</span>'+
+      rend+='<div class="fila'+(tuya?' tuya':'')+'">'+
         '<span class="fqs"><p class="fqt">'+filas[i].t+'</p><p class="fqd">'+filas[i].d+'</p></span>'+
         (tuya?'<span class="tuyo">Aquí estás</span>':'')+'</div>';
     }
-    rend+='<p class="rendfine">Es la misma gente, el mismo sueldo y las mismas horas. Lo único que cambia es quién la dirige. Los números salen de la investigación <em>Multipliers</em>, de Liz Wiseman.</p></div>';
+    rend+='<p class="rendfine">La misma gente, el mismo sueldo y las mismas horas. Lo único que cambia es quién la dirige. Los números salen de la investigación <em>Multipliers</em>, de Liz Wiseman.</p></div>';
 
     app.innerHTML='<div class="screen">'+
       '<div class="res"><div class="verdict">'+
@@ -594,8 +594,8 @@
       '<div class="rsep"></div>'+
       '<p class="eyebrow">Dos cosas que puedes hacer esta semana</p><ul class="rlist acc">'+mejoras+'</ul></div>'+
       rend+
-      '<div class="cta"><p class="eyebrow">Y ahora</p>'+
-      '<h2 style="margin:0 0 12px">¿Quieres que te cuente cómo se pasa de aquí a buen jefe?</h2>'+
+      '<div class="cta">'+
+      '<h2 style="margin:0 0 12px">¿Te gustaría saber cómo pasar de «jefe» a un verdadero líder PRO?</h2>'+
       '<button class="btn" id="goCta" style="margin-top:8px">Sí, quiero más información</button></div>'+
       '</div>';
     document.getElementById('goCta').onclick=function(){
