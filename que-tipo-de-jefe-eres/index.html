@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Qué tipo de jefe eres? — Alex Dakov</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="24 preguntas para saber si eres buen jefe, jefe medio o mal jefe. Gratis y en 5 minutos.">
+<meta name="description" content="22 preguntas para saber si eres buen jefe, jefe medio o mal jefe. Gratis y en 5 minutos.">
 <link rel="canonical" href="https://alexdakov.com/que-tipo-de-jefe-eres/">
 <meta name="author" content="Alex Dakov">
 <meta property="og:type" content="website">
@@ -13,10 +13,10 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://alexdakov.com/que-tipo-de-jefe-eres/">
 <meta property="og:title" content="¿Qué tipo de jefe eres?">
-<meta property="og:description" content="Buen jefe, jefe medio o mal jefe. 24 preguntas, 5 minutos, gratis.">
+<meta property="og:description" content="Buen jefe, jefe medio o mal jefe. 22 preguntas, 5 minutos, gratis.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="¿Qué tipo de jefe eres?">
-<meta name="twitter:description" content="Buen jefe, jefe medio o mal jefe. 24 preguntas, 5 minutos, gratis.">
+<meta name="twitter:description" content="Buen jefe, jefe medio o mal jefe. 22 preguntas, 5 minutos, gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -157,6 +157,19 @@
   .tuyo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);white-space:nowrap}
   .rendfine{max-width:450px;margin:18px auto 0;color:var(--muted);font-size:13px;line-height:1.6}
 
+  .res{border:1px solid var(--line);border-radius:13px;padding:30px 26px 26px;margin:0 0 14px;
+    background:linear-gradient(180deg,rgba(201,169,97,.09),rgba(201,169,97,.02))}
+  .res .verdict{margin:0}
+  .res .vtxt{margin:0 auto 4px}
+  .rsep{height:1px;background:var(--line-soft);margin:24px 0 20px}
+  .rlist{margin:8px 0 0;padding-left:18px;color:var(--ink);font-size:16px;line-height:1.6;text-align:left}
+  .rlist li{margin:0 0 10px}
+  .rlist.acc li{color:var(--acc2)}
+  .res .eyebrow{text-align:left}
+  .field textarea{width:100%;min-height:84px;resize:vertical;font:inherit;color:var(--ink);background:linear-gradient(180deg,rgba(240,235,224,.05),rgba(240,235,224,.015));
+    border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;font-size:16px}
+  .field textarea:focus{outline:none;border-color:var(--acc);background:rgba(201,169,97,.07)}
+  .field textarea::placeholder{color:var(--muted);opacity:.55}
   .cta{border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,rgba(201,169,97,.13),rgba(201,169,97,.04));
     padding:30px 26px;margin:22px 0 0;text-align:center}
   .cta .lead{margin-left:auto;margin-right:auto}
@@ -199,58 +212,55 @@
    3:{n:"Buen jefe",d:"Tu equipo funciona y se nota. El siguiente salto es que funcione igual de bien cuando tú no estás."}
   };
 
-  /* ===== 18 preguntas, dos por bloque ===== */
+  /* ===== 17 preguntas: dos por bloque, una en el bloque 9 ===== */
   var Q=[
    {m:0,q:"Cuando hay un problema en tu equipo, ¿qué pasa?",
     o:[["Lo arreglo yo, es más rápido",1],["Les digo yo cómo se arregla",2],["Lo arreglamos juntos",3],["Les pido que me traigan la solución",4],["Lo arreglan ellos y luego me lo cuentan",5]]},
    {m:0,q:"¿Para qué estás tú ahí?",
     o:[["Para que el trabajo salga",1],["Para que nadie se despiste",2],["Para resolver lo que ellos no saben",3],["Para que mi gente aprenda",4],["Para que esto funcione sin mí",5]]},
-   {m:1,q:"¿Tu equipo sabe qué cosas no se hacen aquí?",
-    o:[["No lo hemos hablado nunca",1],["Lo sé yo, pero no lo he dicho",2],["Lo he dicho alguna vez",3],["Está escrito y lo repito",4],["Se lo dicen ellos entre ellos",5]]},
+   {m:1,q:"¿Tu equipo sabe qué cosas no se pueden hacer?",
+    o:[["Es obvio, no son tontos",1],["Lo sé yo, pero no lo he dicho",2],["Lo he dicho alguna vez",3],["Está escrito y lo repito a menudo",4],["Se lo dicen ellos entre ellos",5]]},
    {m:1,q:"Si preguntas a tres de tu equipo para qué trabajáis este año, ¿qué dirían?",
-    o:[["Cada uno una cosa",1],["«Para vender más»",2],["Lo mismo, porque lo he contado",3],["Lo mismo y por qué importa",4],["Lo mismo y qué hace cada uno",5]]},
+    o:[["Cada uno una cosa",1],["«Para vender más»",2],["Lo mismo, porque lo repito a menudo",3],["Lo mismo y por qué importa",4],["Lo mismo y qué hace cada uno",5]]},
    {m:2,q:"¿Cómo sabes si tu equipo va bien?",
-    o:[["Si nadie se queja",1],["Porque lo voy viendo",2],["Porque pregunto",3],["Cada uno tiene su número y lo miramos",4],["Cada uno mira su número y me avisa",5]]},
+    o:[["Si nadie se queja",1],["Porque lo voy viendo",2],["Porque pregunto",3],["Cada uno tiene su indicador y lo revisamos",4],["Cada uno mira su indicador y me avisa",5]]},
    {m:2,q:"¿Tu gente sabe lo que esperas de ella?",
     o:[["No se lo he dicho",1],["Se lo digo cuando falla",2],["Lo hablamos de vez en cuando",3],["Cada uno lo tiene por escrito",4],["Lo escriben ellos y lo revisamos",5]]},
    {m:3,q:"Cuando alguien hace algo mal, ¿qué haces?",
     o:[["Lo arreglo yo y no digo nada",1],["Me lo trago hasta que estallo",2],["Se lo digo cuando surge",3],["Se lo digo pronto y buscamos solución",4],["Se lo digo pronto y acordamos cómo no repetirlo",5]]},
    {m:3,q:"¿Tienes alguna conversación pendiente con alguien?",
-    o:[["Varias, desde hace meses",1],["Una, y la voy retrasando",2],["Alguna, pero la tendré pronto",3],["La tengo esta semana",4],["No, las tengo cuando pasan",5]]},
-   {m:4,q:"Sin poder subir el sueldo, ¿cómo animas a tu gente?",
-    o:[["Sin dinero no hay ganas",1],["Con buen rollo",2],["Diciéndoles cuando algo sale bien",3],["Dándoles más responsabilidad",4],["Sé qué mueve a cada uno",5]]},
+    o:[["Varias, desde hace meses",1],["Una, y la voy retrasando",2],["Alguna, pero la tendré pronto",3],["La tengo esta semana",4],["Nunca tengo ninguna, soluciono al momento",5]]},
+   {m:4,q:"Sin poder subir el sueldo, ¿cómo motivas a tu gente?",
+    o:[["Sin dinero no se puede",1],["Con buen rollo",2],["Diciéndoles cuando algo sale bien",3],["Dándoles más responsabilidad",4],["Sé qué mueve a cada uno",5]]},
    {m:4,q:"¿Sabes qué quiere cada uno de tu equipo para su futuro?",
-    o:[["No lo he preguntado nunca",1],["De alguno, por encima",2],["Lo sé, pero lo tengo en la cabeza",3],["Lo he hablado con cada uno",4],["Cada uno sabe cuál es su siguiente paso",5]]},
+    o:[["No lo he preguntado nunca",1],["De alguno, por encima",2],["Lo sé, pero lo tengo en la cabeza",3],["Lo he hablado con cada uno",4],["Cada uno tiene un plan para alcanzarlo",5]]},
    {m:5,q:"Cuando entra alguien nuevo, ¿qué pasa?",
-    o:[["Que se busque la vida",1],["Le pongo con un compañero",2],["Le explico yo lo básico",3],["Tiene un plan para su primera semana",4],["Sabe qué se espera de él a los tres meses",5]]},
+    o:[["Que se busque la vida",1],["Le pongo con un compañero",2],["Le explico yo lo básico",3],["Tiene un plan para su primera semana",4],["Sabe qué se espera de él los tres primeros meses",5]]},
    {m:5,q:"¿Cómo eliges a quién contratas?",
-    o:[["Por el currículum",1],["Porque me cae bien",2],["Porque ya ha hecho este trabajo",3],["Le pongo una prueba parecida al trabajo",4],["Prueba, las mismas preguntas a todos y referencias",5]]},
+    o:[["Por el currículum",1],["Porque me cae bien en la entrevista",2],["Porque ya ha hecho este trabajo",3],["Le pongo una prueba parecida al trabajo",4],["Pasa una prueba, preguntas de evaluación y referencias",5]]},
    {m:6,q:"Si te vas una semana de vacaciones, ¿qué pasa?",
     o:[["No me puedo ir",1],["Se queda todo parado",2],["Tengo que dejarlo todo atado",3],["Funciona, ya ha pasado",4],["Funciona y alguna cosa hasta mejora",5]]},
-   {m:6,q:"Lo que hacéis siempre igual, ¿está escrito en algún sitio?",
+   {m:6,q:"Lo que hacéis, ¿está escrito en algún sitio?",
     o:[["No, cada uno lo hace a su manera",1],["Lo sé yo y lo voy explicando",2],["Hay algo escrito, pero está viejo",3],["Lo importante está escrito",4],["Lo escribe quien lo hace y todos lo usan",5]]},
    {m:7,q:"¿Cómo es tu semana?",
-    o:[["Apagando fuegos",1],["Con una lista que nunca termino",2],["Intento organizarme, pero se me cae",3],["Tengo horas fijas para cada cosa",4],["Mi equipo respeta mis horas y yo las suyas",5]]},
+    o:[["Apagando fuegos",1],["Con una lista que nunca termino",2],["Intento organizarme, pero se me cae por el camino",3],["Tengo horas fijas para cada cosa",4],["Mi equipo respeta mis horas y yo las suyas",5]]},
    {m:7,q:"¿Usas la inteligencia artificial para tu trabajo?",
-    o:[["No la uso",1],["La he probado alguna vez",2],["La uso para escribir cosas",3],["La uso cada semana para lo mismo",4],["Tengo cosas montadas con ella",5]]},
-   {m:8,q:"De todo lo que te llega al día, ¿qué haces?",
-    o:[["Lo atiendo todo",1],["Primero lo que más urge",2],["Lo que puedo",3],["Sé qué miro y qué no miro",4],["Solo me avisan si algo se sale",5]]},
-   {m:8,q:"¿Sueltas trabajo a tu equipo?",
-    o:[["No, acabo haciéndolo yo",1],["Cuando ya no puedo más",2],["De vez en cuando",3],["Cada semana suelto algo",4],["Cada semana, con nombre y fecha",5]]}
+    o:[["No la uso",1],["La he probado alguna vez",2],["La uso para preguntarle cosas",3],["La uso cada semana para lo mismo",4],["Tengo agentes montados con ella",5]]},
+   {m:8,q:"¿Cuándo delegas cosas?",
+    o:[["Prefiero hacerlas yo",1],["Cuando ya no puedo más",2],["De vez en cuando",3],["Cada semana suelto algo",4],["Cada semana, con nombre y fecha",5]]}
   ];
 
-  /* ===== Las 6 de comportamiento (restan) ===== */
+  /* ===== Las 5 de comportamiento (restan) ===== */
   var SCALE=["Ninguna","Una","Dos o tres","Casi cada semana","Varias por semana"];
   var PEN=[0,0.25,0.5,0.75,1];
   var T=[
    {q:"has levantado la voz a alguien de tu equipo",m:[3]},
    {q:"has hecho tú el trabajo de otro porque era más rápido",m:[6]},
-   {q:"has preguntado «¿cómo vas?» por algo que deberías poder ver sin preguntar",m:[2]},
+   {q:"has preguntado «¿cómo vas?» por algo que deberías poder saber sin preguntar",m:[2]},
    {q:"has contestado mensajes de trabajo fuera de tu horario",m:[7]},
-   {q:"has dejado pasar algo mal hecho por no discutir",m:[3]},
-   {q:"has resuelto tú un problema sin preguntar antes a quien te lo trajo",m:[0,6]}
+   {q:"has dejado pasar algo mal hecho por no discutir",m:[3]}
   ];
-  var T_CORTA=["Levantar la voz","Hacer el trabajo de otro","Preguntar «¿cómo vas?»","Contestar fuera de hora","Dejar pasar lo mal hecho","Resolver sin preguntar"];
+  var T_CORTA=["Levantar la voz","Hacer el trabajo de otro","Preguntar «¿cómo vas?»","Contestar fuera de hora","Dejar pasar lo mal hecho"];
 
   /* ===== Qué le decimos en cada bloque, según salga ===== */
   var DICE=[
@@ -309,7 +319,7 @@
   function done(){
     var n=0;
     if(phase==='q')n=idx;
-    else if(phase==='bridge'||phase==='t')n=Q.length+tdx;
+    else if(phase==='t')n=Q.length+tdx;
     else n=STEPS;
     return Math.round(n/STEPS*100);
   }
@@ -318,20 +328,12 @@
   function intro(){
     phase='intro';
     app.innerHTML='<div class="screen hero">'+
-      '<p class="kicker">Hay jefes que hunden a su equipo y jefes que lo levantan. Casi ninguno sabe cuál es.</p>'+
       '<h1>¿Qué tipo<br>de jefe eres?</h1>'+
       '<div class="rule"><i></i><span>◆</span><i></i></div>'+
-      '<p class="lead hero-lead">24 preguntas sencillas sobre tu día a día. Al final te digo si hoy eres <strong>buen jefe, jefe medio o mal jefe</strong>, en qué lo eres y qué puedes hacer esta misma semana.</p>'+
-      '<div class="steps">'+
-        '<div class="step"><span class="qidx">1</span><div class="swrap">'+
-          '<p class="stitle">Las preguntas</p>'+
-          '<p class="stxt">Son 24 y no hay respuestas buenas ni malas. Contesta lo que haces de verdad, no lo que te gustaría hacer: si no, el resultado no te sirve de nada.</p></div></div>'+
-        '<div class="step"><span class="qidx">2</span><div class="swrap">'+
-          '<p class="stitle">Tu resultado</p>'+
-          '<p class="stxt">Qué tipo de jefe eres hoy, cómo estás en cada una de las nueve cosas que hace un jefe, y lo primero que puedes cambiar en cada una.</p></div></div>'+
-      '</div>'+
+      '<p class="lead hero-lead">22 preguntas sencillas sobre tu día a día. Al final descubrirás si eres <strong>buen jefe, jefe medio o mal jefe</strong>, y en qué puedes mejorar esta misma semana.</p>'+
+      '<div class="steps"><div class="step"><p class="stxt" style="margin:0">No hay respuestas buenas ni malas. Contesta lo que haces de verdad, no lo que te gustaría hacer: si no, el resultado no sirve de nada.</p></div></div>'+
       '<button class="btn" id="go">Empezar</button>'+
-      '<p class="fine" style="margin:16px auto 0;max-width:460px">5 minutos · es gratis · nadie de tu equipo lo va a ver</p>'+
+      '<p class="fine" style="margin:16px auto 0;max-width:460px">5 minutos · es gratis · nadie lo va a ver</p>'+
       '</div>';
     document.getElementById('go').onclick=function(){
       idx=0;tdx=0;answers=[];tans=[];lead={};phase='q';
@@ -341,11 +343,11 @@
 
   /* ===== Las 18 ===== */
   function render(){
-    if(idx>=Q.length){phase='bridge';return bridge();}
+    if(idx>=Q.length){phase='t';tdx=0;return renderT();}
     phase='q';
     var opts=order[idx];
     var h='<div class="screen">'+bar(done())+
-      '<div class="meta"><span>Pregunta '+(idx+1)+' / '+Q.length+'</span><span>'+MODS[Q[idx].m].b+'</span></div>'+
+      '<div class="meta"><span>Pregunta '+(idx+1)+' / '+(Q.length+T.length)+'</span><span>'+MODS[Q[idx].m].b+'</span></div>'+
       '<div class="qhead"><span class="qidx">'+(idx+1)+'</span><div class="qwrap">'+
       '<p class="qblock">'+MODS[Q[idx].m].n+'</p><h2 class="qtitle">'+Q[idx].q+'</h2></div></div><div class="opts">';
     for(var i=0;i<opts.length;i++){
@@ -372,21 +374,14 @@
     document.getElementById('slideBack').onclick=onBack;
   }
 
-  function bridge(){
-    phase='bridge';
-    slide('Segunda parte','Y ahora, seis preguntas incómodas',
-      'No van de lo que piensas, van de lo que has hecho <strong>las últimas cuatro semanas</strong>. Estas restan, y son las que hacen que el resultado sea de verdad.',
-      'Seguir',function(){phase='t';tdx=0;renderT();},function(){phase='q';idx=Q.length-1;render();});
-  }
-
-  /* ===== Las 6 de comportamiento ===== */
+  /* ===== Las 5 de comportamiento ===== */
   function renderT(){
     if(tdx>=T.length){phase='capture';return capture();}
     phase='t';
     var h='<div class="screen">'+bar(done())+
-      '<div class="meta"><span>Pregunta '+(Q.length+tdx+1)+' / '+(Q.length+T.length)+'</span><span>Las últimas 4 semanas</span></div>'+
-      '<div class="qhead"><span class="qidx">'+(tdx+1)+'</span><div class="qwrap">'+
-      '<p class="qblock">En las últimas cuatro semanas</p><h2 class="qtitle">¿Cuántas veces '+T[tdx].q+'?</h2></div></div><div class="opts">';
+      '<div class="meta"><span>Pregunta '+(Q.length+tdx+1)+' / '+(Q.length+T.length)+'</span><span></span></div>'+
+      '<div class="qhead"><span class="qidx">'+(Q.length+tdx+1)+'</span><div class="qwrap">'+
+      '<h2 class="qtitle">¿Cuántas veces '+T[tdx].q+'?</h2></div></div><div class="opts">';
     for(var i=0;i<SCALE.length;i++){
       var sel=tans[tdx]===i?' sel':'';
       h+='<button class="opt'+sel+'" data-i="'+i+'">'+SCALE[i]+'</button>';
@@ -397,7 +392,7 @@
     for(var k=0;k<b.length;k++)b[k].onclick=function(){
       tans[tdx]=+this.getAttribute('data-i');tdx++;renderT();
     };
-    document.getElementById('back').onclick=function(){if(tdx===0){bridge();}else{tdx--;renderT();}};
+    document.getElementById('back').onclick=function(){if(tdx===0){phase='q';idx=Q.length-1;render();}else{tdx--;renderT();}};
   }
 
   /* ===== Puerta del resultado ===== */
@@ -405,11 +400,11 @@
     phase='capture';
     app.innerHTML='<div class="screen">'+bar(100)+'<div class="meta"><span>Último paso</span><span>100%</span></div>'+
       '<div class="center"><div class="lock">◆</div>'+
-      '<h2 style="text-align:center;margin-bottom:10px">Ya está. Vamos a ver qué ha salido</h2>'+
-      '<p class="lead" style="margin:0 auto 28px">Dime cómo te llamas y te lo enseño: qué tipo de jefe eres hoy, cómo estás en cada una de las nueve cosas, y lo primero que puedes cambiar.</p></div>'+
+      '<h2 style="text-align:center;margin-bottom:28px">Tu resultado está listo.</h2></div>'+
       '<div class="form" style="margin:0 auto">'+
         '<div class="field"><label>Nombre</label><input id="f_name" type="text" placeholder="Tu nombre"></div>'+
         '<div class="field"><label>Email</label><input id="f_email" type="email" placeholder="tu@email.com"></div>'+
+        '<div class="field"><label>Tu mayor reto</label><textarea id="f_reto" placeholder="Cuál es tu mayor reto actual"></textarea></div>'+
         '<div class="err" id="f_err"></div>'+
         '<button class="btn" id="reveal" style="margin-top:4px;width:100%">Ver mi resultado</button>'+
         '<div class="nav center"><button class="back" id="backc">&#8592; Volver</button></div>'+
@@ -418,11 +413,12 @@
     document.getElementById('reveal').onclick=function(){
       var n=document.getElementById('f_name').value.trim(),
           e=document.getElementById('f_email').value.trim(),
+          reto=document.getElementById('f_reto').value.trim(),
           err=document.getElementById('f_err');
       if(!n){err.textContent='Dime tu nombre.';return;}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent='Revisa el email.';return;}
       var r=score();
-      lead={source:'que-tipo-de-jefe-eres',nombre:n,email:e,
+      lead={source:'que-tipo-de-jefe-eres',nombre:n,email:e,reto:reto,
         resultado:NIV[r.global].n,puntuacion:r.media.toFixed(2),
         respuestas:answers.slice(),comportamiento:tans.slice(),
         quiere_info:false,page:location.pathname,
@@ -452,25 +448,14 @@
   /* ===== El resultado ===== */
   function report(r){
     phase='report';
-    var flojo=0;for(var z=1;z<9;z++)if(r.raw[z]<r.raw[flojo])flojo=z;
-
-    var fichas='';
-    for(var f=0;f<9;f++){
-      var b=r.bandas[f],d=DICE[f][b];
-      fichas+='<div class="ficha">'+
-        '<div class="fhead"><span class="mb">'+MODS[f].b+'</span>'+pill(b)+'</div>'+
-        '<p class="ftitle">'+MODS[f].n+'</p><div class="fsep"></div>'+
-        '<p class="flabel">Cómo estás</p><p class="ftxt">'+d.s+'</p>'+
-        '<p class="flabel">Lo primero que puedes hacer</p><p class="ftxt acc">'+d.n+'</p></div>';
-    }
-
-    var penTxt='',pl=[];
-    for(var j=0;j<T.length;j++)if((tans[j]||0)>0)pl.push({i:j,v:tans[j]});
-    pl.sort(function(a,b){return b.v-a.v;});
-    if(pl.length){
-      penTxt='<div class="box"><p class="eyebrow">Lo que te ha restado</p><ul class="plist">';
-      for(var y=0;y<Math.min(3,pl.length);y++)penTxt+='<li>'+cap(T[pl[y].i].q)+' — <strong>'+SCALE[pl[y].v].toLowerCase()+'</strong></li>';
-      penTxt+='</ul><p class="fine" style="margin:12px 0 0">Esto no sale de lo que crees que haces, sale de lo que hiciste el mes pasado.</p></div>';
+    /* Bloques de peor a mejor. Motivos: los dos peores (o los dos mejores si es buen jefe). Mejoras: las de los dos peores. */
+    var ord=[0,1,2,3,4,5,6,7,8].sort(function(a,b){return (r.raw[a]-r.raw[b])||(a-b);});
+    var peores=ord.slice(0,2),mejores=ord.slice(-2).reverse();
+    var motivos=(r.global===3?mejores:peores),porque='',mejoras='';
+    for(var y=0;y<2;y++){
+      var a=motivos[y],c=peores[y];
+      porque+='<li><strong>'+MODS[a].n+':</strong> '+DICE[a][r.bandas[a]].s+'</li>';
+      mejoras+='<li>'+DICE[c][r.bandas[c]].n+'</li>';
     }
 
     var filas=[
@@ -490,15 +475,15 @@
     rend+='<p class="rendfine">Es la misma gente, el mismo sueldo y las mismas horas. Lo único que cambia es quién la dirige. Los números salen de la investigación <em>Multipliers</em>, de Liz Wiseman.</p></div>';
 
     app.innerHTML='<div class="screen">'+
-      '<div class="verdict">'+
+      '<div class="res"><div class="verdict">'+
         '<p class="vlabel">'+esc(lead.nombre||'')+', hoy eres</p>'+
         '<h1 class="vname">'+NIV[r.global].n+'</h1>'+
         '<p class="vtxt">'+NIV[r.global].d+'</p>'+
-      '</div>'+
-      penTxt+
-      '<h2 style="margin:34px 0 6px">Las nueve cosas, una por una</h2>'+
-      '<p class="fine" style="margin:0 0 20px">Un jefe no es bueno o malo en todo a la vez. Aquí tienes dónde estás en cada cosa. Si no sabes por dónde empezar, empieza por <strong>'+MODS[flojo].n.toLowerCase()+'</strong>.</p>'+
-      fichas+rend+
+      '</div><div class="rsep"></div>'+
+      '<p class="eyebrow">Por qué te sale esto</p><ul class="rlist">'+porque+'</ul>'+
+      '<div class="rsep"></div>'+
+      '<p class="eyebrow">Dos cosas que puedes hacer esta semana</p><ul class="rlist acc">'+mejoras+'</ul></div>'+
+      rend+
       '<div class="cta"><p class="eyebrow">Y ahora</p>'+
       '<h2 style="margin:0 0 12px">¿Quieres que te cuente cómo se pasa de aquí a buen jefe?</h2>'+
       '<p class="lead" style="margin:0 auto 20px">Te mando información del programa donde enseño esto mismo, paso a paso. Sin compromiso: lo miras y decides.</p>'+
@@ -541,7 +526,7 @@
       '<div class="lock">◆</div>'+
       '<p class="eyebrow">Recibido</p>'+
       '<h1 style="margin-bottom:14px">Te escribo yo<br>en un momento</h1>'+
-      '<p class="lead" style="margin:0 auto 10px">Te mando la información al correo que me has dejado. Mientras tanto, quédate con lo primero que puedes cambiar esta semana: estaba al lado del bloque donde peor has salido.</p>'+
+      '<p class="lead" style="margin:0 auto 10px">Te mando la información al correo que me has dejado. Mientras tanto, empieza por las dos cosas que te he dado para esta semana.</p>'+
       shareBox()+'</div>';
     wireShare();
     window.scrollTo(0,0);
