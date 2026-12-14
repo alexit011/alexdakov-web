@@ -37,6 +37,10 @@
 
 ## Blog de liderazgo
 - [Blog](https://alexdakov.com/blog/): Artículos de Alex Dakov sobre liderazgo, alto rendimiento y neurociencia de la motivación.
+- [Charlas motivacionales para empresas: cuándo sirven y cuándo no](https://alexdakov.com/blog/charlas-motivacionales-para-empresas/): Cuándo una charla motivacional para empresas funciona y cuándo es dinero tirado, qué tipos hay, cómo elegir ponente y cómo conseguir que el efecto dure.
+- [Escucha activa: técnica y ejemplos para líderes](https://alexdakov.com/blog/escucha-activa/): Qué es la escucha activa, sus técnicas (parafrasear, preguntar, validar) con ejemplos en el trabajo y por qué es la habilidad que más cambia a un líder.
+- [Objetivos SMART: qué son, ejemplos y por qué no bastan](https://alexdakov.com/blog/objetivos-smart/): Qué son los objetivos SMART, qué significa cada letra, ejemplos en el trabajo y por qué un objetivo bien escrito no basta si el equipo no lo siente suyo.
+- [OKR: qué son y cómo usarlos en un equipo pequeño](https://alexdakov.com/blog/okr/): Qué son los OKR (objetivos y resultados clave), ejemplos, en qué se diferencian de los KPI y los objetivos SMART y cómo aplicarlos en un equipo pequeño.
 - [Asertividad en el trabajo: qué es y ejemplos para decir lo que piensas](https://alexdakov.com/blog/asertividad/): Qué es la asertividad, en qué se diferencia de ser pasivo o agresivo, 4 técnicas que funcionan y ejemplos de frases asertivas para el trabajo.
 - [Burnout: qué es, síntomas y lo que aprendí cuando me tocó a mí](https://alexdakov.com/blog/burnout/): Qué es el síndrome de burnout según la OMS, sus síntomas, las 6 causas que más pesan en el trabajo y qué puede hacer un líder para evitarlo.
 - [Convención anual de ventas: cómo diseñar una agenda que mueva al equipo](https://alexdakov.com/blog/convencion-anual-de-ventas/): Cómo organizar una convención anual de ventas o de empresa: para qué sirve, agenda tipo de día y medio y los errores que la convierten en un viaje caro.
