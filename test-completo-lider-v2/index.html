@@ -705,31 +705,52 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
   function calcIntro(){
     phase='calcIntro';paso('trampas-fin',7);
     slide('Tercera parte','Ahora, vamos a calcular el impacto económico de tu liderazgo','',
-      'Calcular',function(){phase='calcCtx';calcCtx();},function(){phase='t';tdx=T.length-1;renderT();});
+      'Calcular',function(){phase='calcCtx';calcCtx(0);},function(){phase='t';tdx=T.length-1;renderT();});
   }
 
-  function calcCtx(){
+  /* «Tu equipo» en pantallas cortas (14-dic): la medición del 10-13 dic mostró que la gente se iba al VER
+     la pantalla de 5 datos (al menos 10 de 14 sin tocar nada), no por un campo concreto. Mismos datos y
+     mismas validaciones; una pregunta por pantalla, y Sí/No con un toque. */
+  var cstep=0;
+  function calcPasos(){return ctx.factura==='si'?['personas','factura','facturacion','sueldo']:['personas','factura','sueldo'];}
+  function calcMoneda(){
+    return '<div class="opts" id="c_mon" style="flex-direction:row;gap:10px;margin:0 0 6px">'+
+      '<button class="opt'+(ctx.moneda==='EUR'?' sel':'')+'" data-v="EUR" style="flex:1">Euros (€)</button>'+
+      '<button class="opt'+(ctx.moneda==='USD'?' sel':'')+'" data-v="USD" style="flex:1">Dólares (US$)</button></div>'+
+      '<p class="fine" style="margin:0 0 4px">Si en tu país usáis otra moneda, pon la cifra aproximada en una de estas dos.</p>';
+  }
+  function calcCtx(k){
     phase='calcCtx';paso('equipo',8);
-    app.innerHTML='<div class="screen">'+bar(done())+'<div class="meta"><span>Tu equipo</span><span>5 datos</span></div>'+
-      '<h2>Tu equipo, en números</h2>'+
-      '<div class="form" style="margin:0 auto">'+
-        '<div class="field"><label>¿En qué moneda prefieres poner las cifras?</label><div class="opts" id="c_mon" style="margin:0">'+
-          '<button class="opt'+(ctx.moneda==='EUR'?' sel':'')+'" data-v="EUR">Euros (€)</button>'+
-          '<button class="opt'+(ctx.moneda==='USD'?' sel':'')+'" data-v="USD">Dólares (US$)</button></div>'+
-          '<p class="fine" style="margin:8px 0 0">Si en tu país usáis otra moneda, convierte las cifras de forma aproximada a la que elijas.</p></div>'+
-        '<div class="field"><label>¿A cuántas personas diriges?</label><input id="c_people" type="text" inputmode="numeric" autocomplete="off" min="1" max="2000" placeholder="12" value="'+esc(ctx.personas)+'"></div>'+
-        '<div class="field"><label>¿Tu área genera facturación directa?</label><div class="opts" id="c_fact" style="margin:0">'+
-          '<button class="opt'+(ctx.factura==='si'?' sel':'')+'" data-v="si">Sí</button>'+
-          '<button class="opt'+(ctx.factura==='no'?' sel':'')+'" data-v="no">No</button></div></div>'+
-        '<div class="field" id="c_revF" style="display:'+(ctx.factura==='si'?'block':'none')+'"><label>Facturación anual de tu área (<span class="c_sym">'+simb()+'</span>)</label><input id="c_rev" type="text" inputmode="numeric" autocomplete="off" min="0" placeholder="1000000" value="'+esc(ctx.facturacion)+'"></div>'+
-        '<div class="field"><label>Sueldo medio bruto al mes por persona (<span class="c_sym">'+simb()+'</span>)</label><input id="c_sal" type="text" inputmode="numeric" autocomplete="off" min="300" placeholder="2000" value="'+esc(ctx.sueldo||2000)+'"></div>'+
-        '<div class="err" id="c_err"></div>'+
-        '<button class="btn" id="c_next" style="margin-top:4px">Seguir</button>'+
-        '<div class="nav center"><button class="back" id="c_back">&#8592; Anterior</button></div>'+
-      '</div></div>';
-    tPantalla=Date.now();window.scrollTo(0,0);
+    if(typeof k==='number')cstep=k;
+    var P=calcPasos();if(cstep>=P.length)cstep=P.length-1;
+    var cual=P[cstep];paso('equipo-ve-'+cual,8+cstep/10);
+    var h='<div class="screen">'+bar(done())+'<div class="meta"><span>Tu equipo</span><span>Dato '+(cstep+1)+'</span></div>';
+    var campo='',boton=true;
+    if(cual==='personas'){
+      h+='<h2>¿A cuántas personas diriges?</h2>';
+      campo='<div class="field"><input id="c_people" type="text" inputmode="numeric" autocomplete="off" placeholder="Por ejemplo, 12" value="'+esc(ctx.personas)+'"></div>'+
+        '<p class="fine" style="margin:0">Cuenta a todas las que dependen de ti, directa o indirectamente.</p>';
+    }else if(cual==='factura'){
+      h+='<h2>¿Tu área genera facturación directa?</h2>';boton=false;
+      campo='<div class="opts" id="c_fact" style="margin:0">'+
+        '<button class="opt'+(ctx.factura==='si'?' sel':'')+'" data-v="si">Sí, vendemos o facturamos</button>'+
+        '<button class="opt'+(ctx.factura==='no'?' sel':'')+'" data-v="no">No, somos un área de soporte</button></div>';
+    }else if(cual==='facturacion'){
+      h+='<h2>¿Cuánto factura tu área al año, más o menos?</h2>';
+      campo=calcMoneda()+'<div class="field"><label>Facturación anual (<span class="c_sym">'+simb()+'</span>)</label>'+
+        '<input id="c_rev" type="text" inputmode="numeric" autocomplete="off" placeholder="Por ejemplo, 1.000.000" value="'+esc(ctx.facturacion)+'"></div>';
+    }else{
+      h+='<h2>¿Cuál es el sueldo medio bruto al mes de tu equipo?</h2>';
+      campo=(ctx.factura==='si'?'':calcMoneda())+'<div class="field"><label>Sueldo medio por persona al mes (<span class="c_sym">'+simb()+'</span>)</label>'+
+        '<input id="c_sal" type="text" inputmode="numeric" autocomplete="off" value="'+esc(ctx.sueldo||2000)+'"></div>'+
+        '<p class="fine" style="margin:0">Una cifra aproximada vale.</p>';
+    }
+    h+='<div class="form" style="margin:0 auto">'+campo+'<div class="err" id="c_err"></div>'+
+      (boton?'<button class="btn" id="c_next" style="margin-top:4px">Seguir</button>':'')+
+      '<div class="nav center"><button class="back" id="c_back">&#8592; Anterior</button></div></div></div>';
+    montar(h);
     var mb=app.querySelectorAll('#c_mon .opt');
-    for(var k=0;k<mb.length;k++)mb[k].onclick=function(){
+    for(var m=0;m<mb.length;m++)mb[m].onclick=function(){
       ctx.moneda=this.getAttribute('data-v');paso('equipo-toca-moneda',8.1);
       for(var j=0;j<mb.length;j++)mb[j].className='opt';
       this.className='opt sel';
@@ -737,26 +758,38 @@ function tlpTrack(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}ca
     };
     var fb=app.querySelectorAll('#c_fact .opt');
     for(var i=0;i<fb.length;i++)fb[i].onclick=function(){
+      if(rebote())return;
       ctx.factura=this.getAttribute('data-v');paso('equipo-toca-factura',8.3);paso('equipo-factura-'+ctx.factura,8.31);
       for(var j=0;j<fb.length;j++)fb[j].className='opt';
       this.className='opt sel';
-      document.getElementById('c_revF').style.display=ctx.factura==='si'?'block':'none';
+      var st=cstep;setTimeout(function(){if(phase==='calcCtx'&&cstep===st){cstep++;calcCtx();}},250);
     };
-    /* 9-dic: medir qué campo frena en «Tu equipo» (avisos anónimos, uno por campo y visita) */
     [['c_people','personas',8.2],['c_rev','facturacion',8.4],['c_sal','sueldo',8.5]].forEach(function(c){
-      var el=document.getElementById(c[0]);if(el)el.addEventListener('input',function(){paso('equipo-toca-'+c[1],c[2]);});
+      var el=document.getElementById(c[0]);if(!el)return;
+      el.addEventListener('input',function(){paso('equipo-toca-'+c[1],c[2]);});
+      el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();var n=document.getElementById('c_next');if(n)n.click();}});
+      try{el.focus({preventScroll:true});}catch(x){}
     });
-    document.getElementById('c_back').onclick=calcIntro;
-    document.getElementById('c_next').onclick=function(){
-      var p=document.getElementById('c_people').value.trim(),s=document.getElementById('c_sal').value.trim();
-      var rv=document.getElementById('c_rev')?document.getElementById('c_rev').value.trim():'';
-      var e=document.getElementById('c_err');paso('equipo-pulsa-seguir',8.6);
-      p=aNum(p);s=aNum(s);rv=aNum(rv);
-      if(!(p>=1)){paso('equipo-error-personas',8.7);return fallo(e,'Dime a cuántas personas diriges.');}
-      if(!ctx.factura){paso('equipo-error-factura',8.7);return fallo(e,'Dime si tu área factura.');}
-      if(ctx.factura==='si'&&!(rv>=10000)){paso('equipo-error-facturacion',8.7);return fallo(e,'Escribe la facturación anual aproximada.');}
-      if(!(s>=300)){paso('equipo-error-sueldo',8.7);return fallo(e,'Revisa el sueldo medio mensual.');}
-      ctx.personas=Math.round(p);ctx.sueldo=s;ctx.facturacion=ctx.factura==='si'?rv:0;paso('equipo-hecho',9);
+    document.getElementById('c_back').onclick=function(){if(cstep===0)calcIntro();else{cstep--;calcCtx();}};
+    var nx=document.getElementById('c_next');
+    if(nx)nx.onclick=function(){
+      var e=document.getElementById('c_err');
+      if(cual==='personas'){
+        var p=aNum(document.getElementById('c_people').value.trim());
+        if(!(p>=1)){paso('equipo-error-personas',8.7);return fallo(e,'Dime a cuántas personas diriges.');}
+        ctx.personas=Math.round(p);cstep++;return calcCtx();
+      }
+      if(cual==='facturacion'){
+        var rv=aNum(document.getElementById('c_rev').value.trim());
+        if(!(rv>=10000)){paso('equipo-error-facturacion',8.7);return fallo(e,'Escribe la facturación anual aproximada.');}
+        ctx.facturacion=rv;cstep++;return calcCtx();
+      }
+      paso('equipo-pulsa-seguir',8.6);
+      var sv=aNum(document.getElementById('c_sal').value.trim());
+      if(!(sv>=300)){paso('equipo-error-sueldo',8.7);return fallo(e,'Revisa el sueldo medio mensual.');}
+      if(!(ctx.personas>=1)){cstep=0;return calcCtx();}
+      if(!ctx.factura){cstep=1;return calcCtx();}
+      ctx.sueldo=sv;if(ctx.factura!=='si')ctx.facturacion=0;paso('equipo-hecho',9);
       if(MODO_PRE){preSalto();}else{capture();}
     };
   }
